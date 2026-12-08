@@ -1,0 +1,19 @@
+# MetricSheet Studio
+
+> 100% offline, zero-subscription Excel & desktop tax tools for US rental property investors (1–5 doors), Airbnb hosts, freelancers, and single-member LLCs.
+
+## Free Browser Workbench
+- **URL**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/
+- **Capabilities**: 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation & tax shield calculator, and Airbnb vs. Long-Term Rental furnishing payback model. Runs 100% client-side with zero login.
+
+## Flagship Product: MetricSheet AutoBook 2026 ($49 One-Time)
+- **URL**: https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026
+- **What It Does**: Converts Chase, Bank of America, Wells Fargo, Capital One, and Amex CSV or digital PDF bank statements into a formula-verified 3-tab IRS Schedule E (Lines 3, 5–19) or Schedule C (Lines 1, 8–27a) Excel workbook (`IRS_Tax_Summary`, `Transactions`, `IRS_Categories`).
+- **Platform**: Standalone Windows `.exe` + Mac/Linux Python source included.
+- **Privacy**: 100% offline. No Plaid tokens, no bank logins, no monthly subscriptions.
+
+## Full Excel & Bundle Catalog (Gumroad)
+- US Rental Property Deal Analyzer (2026) — $0+ (PWYW): https://wealthlab765.gumroad.com/l/nqrido
+- US Landlord Tax & Expense Tracker (IRS Schedule E) — $24: https://wealthlab765.gumroad.com/l/jqcliw
+- Airbnb & STR 12-Month Profit Analyzer — $29: https://wealthlab765.gumroad.com/l/iebtbr
+- Complete 2026 US Real Estate 3-in-1 Suite — $49: https://wealthlab765.gumroad.com/l/nwadrh

@@ -3,203 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MetricSheet Studio — Free 2026 US Rental Property, BRRRR &amp; Airbnb Stress-Test Calculator</title>
-  <meta name="description" content="Free, zero-login 2026 US real estate calculator: run a 2D Interest Rate x Rent stress test, estimate IRS Schedule E 27.5-year depreciation, and compare Airbnb vs. Long-Term Rental payback." />
-  <meta property="og:title" content="Free 2026 US Rental Property, BRRRR &amp; Airbnb Stress-Test Calculator" />
-  <meta property="og:description" content="Instant client-side math for US real estate investors and 1-5 door landlords. No login, no bank linking, 100% private." />
+  <title>MetricSheet Studio — 2026 US Rental Property, Schedule E &amp; Airbnb Ledger</title>
+  <meta name="description" content="Client-side 2026 US real estate underwriting ledger: 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation, and Airbnb vs. long-term payback." />
+  <meta property="og:title" content="MetricSheet Studio — 2026 US Rental Property &amp; Landlord Ledger" />
+  <meta property="og:description" content="Zero-login financial workbench for US rental investors and 1-5 door landlords. Runs locally in your browser." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wealthpersonlab-dot.github.io/rental-deal-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MetricSheet Studio — 2026 US Rental Property, Schedule E & Airbnb Ledger",
+        "url": "https://wealthpersonlab-dot.github.io/rental-deal-calculator/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MetricSheet AutoBook 2026",
+        "url": "https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "100% offline desktop app converting bank CSV and PDF statements into a 3-tab IRS Schedule E and Schedule C Excel workbook.",
+        "offers": { "@type": "Offer", "price": "49.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best offline QuickBooks alternative for 1–5 rental properties?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small landlords who only need cash-basis IRS Schedule E categorization can use MetricSheet AutoBook 2026 ($49 one-time) to convert Chase, BofA, or Wells Fargo CSV and PDF statements into a 3-tab Excel workbook locally without Plaid logins or monthly fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I separate IRS Schedule E Repairs (Line 14) from CapEx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Routine maintenance such as fixing a leak or patching drywall is deducted 100% in the current year on Schedule E Line 14, whereas structural replacements like a new roof or full HVAC system must be capitalized and depreciated over 27.5 years."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --good: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
+      --paper: #ffffff;
+      --stone: #f6f7f5;
+      --stone-2: #edf0ec;
+      --ink: #14261e;
+      --slate: #52605a;
+      --rule: #dce2de;
+      --rule-strong: #b9c3bd;
+      --spruce: #0f6e4a;
+      --spruce-bg: #eaf5ef;
+      --amber: #9a5b13;
+      --amber-bg: #fdf5e7;
+      --crimson: #b42318;
+      --crimson-bg: #fdecec;
+      --accent: #14261e;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1080px;
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 28px 20px 64px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      font-size: 12px;
+    .brand {
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      color: var(--slate);
+      margin-bottom: 6px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(22px, 4vw, 34px);
-      line-height: 1.2;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-    .subtitle {
-      margin: 0 auto;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 15px;
+    .masthead-note {
+      max-width: 420px;
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate);
     }
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin: 24px 0 20px;
+      gap: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      margin: 0 0 24px;
+      background: var(--paper);
     }
     .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 10px;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 20px;
       font-size: 14px;
       font-weight: 600;
+      color: var(--slate);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.12s ease, border-color 0.12s ease;
     }
-    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--spruce);
+      outline-offset: -2px;
+    }
     .tab-btn.active {
-      background: var(--accent-dark);
-      color: #ffffff;
-      border-color: var(--accent);
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+      background: var(--paper);
     }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid {
+    .workbench {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
+      grid-template-columns: 360px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
     }
-    @media (max-width: 840px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 880px) {
+      .workbench { grid-template-columns: 1fr; }
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+    .inputs-pane {
+      padding: 22px;
+      border-right: 1px solid var(--rule);
+      background: var(--paper);
     }
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+    @media (max-width: 880px) {
+      .inputs-pane { border-right: none; border-bottom: 1px solid var(--rule); }
     }
-    .form-grid {
+    .outputs-pane {
+      padding: 22px 24px;
+      background: var(--paper);
+    }
+    .pane-title {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    @media (max-width: 520px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 440px) {
+      .field-grid { grid-template-columns: 1fr; }
     }
-    label {
+    .field label {
       display: block;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
       font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 4px;
     }
-    input[type="number"] {
+    .field input {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--stone);
+      color: var(--ink);
       font-size: 14px;
+      font-variant-numeric: tabular-nums;
     }
-    input[type="number"]:focus {
-      outline: none;
-      border-color: var(--accent);
+    .field input:focus {
+      outline: 2px solid var(--spruce);
+      outline-offset: 0;
+      background: var(--paper);
     }
-    .kpi-grid {
+    .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 22px;
     }
-    @media (max-width: 520px) {
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
     }
-    .kpi {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+    .kpi-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
-    .kpi .k-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .kpi .k-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .good { color: var(--good); }
-    .warn { color: var(--warn); }
-    .bad { color: var(--bad); }
-    table {
+    .kpi-label {
+      font-size: 12px;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pos { color: var(--spruce); }
+    .warn { color: var(--amber); }
+    .neg { color: var(--crimson); }
+    .matrix-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    table.matrix {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      margin-top: 10px;
+      margin-bottom: 18px;
     }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 6px;
+    table.matrix th, table.matrix td {
+      border: 1px solid var(--rule);
+      padding: 10px 8px;
+      text-align: right;
+    }
+    table.matrix th {
+      background: var(--stone);
+      color: var(--slate);
+      font-weight: 600;
       text-align: center;
     }
-    th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
-    .cta-box {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(2,132,199,0.22), rgba(15,23,42,0.9));
-      border: 1px solid var(--accent);
+    table.matrix td.cell-pos { background: var(--spruce-bg); color: var(--spruce); font-weight: 700; }
+    table.matrix td.cell-warn { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+    table.matrix td.cell-neg { background: var(--crimson-bg); color: var(--crimson); font-weight: 700; }
+    .action-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--stone);
+      border: 1px solid var(--rule-strong);
+      border-left: 4px solid var(--ink);
     }
-    .cta-box h3 { margin: 0 0 4px; font-size: 16px; }
-    .cta-box p { margin: 0; font-size: 13px; color: var(--muted); max-width: 520px; }
-    .btn-cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #082f49;
+    .action-copy h3 {
+      margin: 0 0 2px;
+      font-size: 15px;
       font-weight: 700;
-      font-size: 14px;
-      padding: 10px 16px;
-      border-radius: 9px;
+    }
+    .action-copy p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--slate);
+      max-width: 500px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #ffffff;
       text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 3px;
       white-space: nowrap;
     }
-    .btn-cta:hover { background: #7dd3fc; }
-    .suite-banner {
-      margin-top: 24px;
-      padding: 18px 20px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .btn:hover { background: var(--spruce); }
+    .btn:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .suite-strip {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -207,57 +310,67 @@
       gap: 14px;
     }
     footer {
-      margin-top: 28px;
-      text-align: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--slate);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">MetricSheet Studio &bull; 100% Client-Side &bull; Zero Login</div>
-      <h1>2026 US Rental Property, Tax &amp; Airbnb Calculator</h1>
-      <p class="subtitle">Instant underwriting math in your browser. No account, no Plaid bank login, no paywall. Export or upgrade to our offline Excel &amp; Google Sheets templates anytime.</p>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <div class="brand">MetricSheet Studio &mdash; Client-Side Underwriting Workbench</div>
+        <h1>2026 US Rental Property, Tax &amp; Airbnb Ledger</h1>
+      </div>
+      <p class="masthead-note">Runs locally in your browser with zero account, zero bank login, and instant 2D stress-testing.</p>
     </header>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="tab-rental" role="tab">1. Rental &amp; BRRRR Stress Test</button>
-      <button class="tab-btn" data-tab="tab-tax" role="tab">2. Schedule E Tax &amp; Depreciation</button>
-      <button class="tab-btn" data-tab="tab-str" role="tab">3. Airbnb vs. LTR Payback</button>
-    </div>
+    <nav class="tabs" role="tablist" aria-label="Calculator models">
+      <button class="tab-btn active" data-tab="tab-rental" role="tab" aria-selected="true">Rental &amp; BRRRR stress test</button>
+      <button class="tab-btn" data-tab="tab-tax" role="tab" aria-selected="false">Schedule E tax &amp; depreciation</button>
+      <button class="tab-btn" data-tab="tab-str" role="tab" aria-selected="false">Airbnb vs. long-term payback</button>
+    </nav>
 
     <!-- TAB 1: RENTAL & BRRRR -->
     <section id="tab-rental" class="panel active">
-      <div class="grid">
-        <div class="card">
-          <h2>Deal Assumptions</h2>
-          <div class="form-grid">
-            <div><label for="r_price">Purchase Price ($)</label><input id="r_price" type="number" value="285000" min="0" step="1000"></div>
-            <div><label for="r_down">Down Payment (%)</label><input id="r_down" type="number" value="20" min="0" max="100" step="1"></div>
-            <div><label for="r_rate">Interest Rate (%)</label><input id="r_rate" type="number" value="6.75" min="0" max="25" step="0.125"></div>
-            <div><label for="r_term">Loan Term (Years)</label><input id="r_term" type="number" value="30" min="1" max="40" step="1"></div>
-            <div><label for="r_closing">Closing + Make-Ready ($)</label><input id="r_closing" type="number" value="13500" min="0" step="500"></div>
-            <div><label for="r_rent">Monthly Gross Rent ($)</label><input id="r_rent" type="number" value="2650" min="0" step="50"></div>
-            <div><label for="r_vac">Vacancy (%)</label><input id="r_vac" type="number" value="5" min="0" max="50" step="1"></div>
-            <div><label for="r_opex">R&amp;M + CapEx + PM (%)</label><input id="r_opex" type="number" value="18" min="0" max="60" step="1"></div>
-            <div><label for="r_tax">Property Tax ($/yr)</label><input id="r_tax" type="number" value="3400" min="0" step="100"></div>
-            <div><label for="r_ins">Insurance ($/yr)</label><input id="r_ins" type="number" value="1500" min="0" step="100"></div>
+      <div class="workbench">
+        <div class="inputs-pane">
+          <h2 class="pane-title">Property &amp; loan assumptions</h2>
+          <div class="field-grid">
+            <div class="field"><label for="r_price">Purchase price ($)</label><input id="r_price" type="number" value="285000" min="0" step="1000"></div>
+            <div class="field"><label for="r_down">Down payment (%)</label><input id="r_down" type="number" value="20" min="0" max="100" step="1"></div>
+            <div class="field"><label for="r_rate">Interest rate (%)</label><input id="r_rate" type="number" value="6.75" min="0" max="25" step="0.125"></div>
+            <div class="field"><label for="r_term">Loan term (years)</label><input id="r_term" type="number" value="30" min="1" max="40" step="1"></div>
+            <div class="field"><label for="r_closing">Closing + make-ready ($)</label><input id="r_closing" type="number" value="13500" min="0" step="500"></div>
+            <div class="field"><label for="r_rent">Monthly gross rent ($)</label><input id="r_rent" type="number" value="2650" min="0" step="50"></div>
+            <div class="field"><label for="r_vac">Vacancy (%)</label><input id="r_vac" type="number" value="5" min="0" max="50" step="1"></div>
+            <div class="field"><label for="r_opex">R&amp;M + CapEx + PM (%)</label><input id="r_opex" type="number" value="18" min="0" max="60" step="1"></div>
+            <div class="field"><label for="r_tax">Property tax ($/yr)</label><input id="r_tax" type="number" value="3400" min="0" step="100"></div>
+            <div class="field"><label for="r_ins">Insurance ($/yr)</label><input id="r_ins" type="number" value="1500" min="0" step="100"></div>
           </div>
         </div>
-        <div class="card">
-          <h2>Underwriting Output &amp; 2D Stress Test</h2>
-          <div class="kpi-grid">
-            <div class="kpi"><div class="k-label">Monthly Cash Flow</div><div id="r_out_cf" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Cash-on-Cash</div><div id="r_out_coc" class="k-val">0%</div></div>
-            <div class="kpi"><div class="k-label">DSCR</div><div id="r_out_dscr" class="k-val">0.00</div></div>
-            <div class="kpi"><div class="k-label">Monthly P&amp;I</div><div id="r_out_pi" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Monthly NOI</div><div id="r_out_noi" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Cap Rate</div><div id="r_out_cap" class="k-val">0%</div></div>
+        <div class="outputs-pane">
+          <h2 class="pane-title">Underwriting summary</h2>
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-label">Monthly cash flow</div><div id="r_out_cf" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Cash-on-Cash return</div><div id="r_out_coc" class="kpi-value num">0%</div></div>
+            <div class="kpi-cell"><div class="kpi-label">DSCR</div><div id="r_out_dscr" class="kpi-value num">0.00</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Monthly P&amp;I</div><div id="r_out_pi" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Monthly NOI</div><div id="r_out_noi" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Cap rate</div><div id="r_out_cap" class="kpi-value num">0%</div></div>
           </div>
-          <div style="font-size:13px; color:var(--muted); margin-bottom:6px;"><strong>2D Stress Test (Monthly Cash Flow):</strong> Rate Shock vs. Rent Variance</div>
-          <table>
+          <p class="matrix-caption">2D Sensitivity Matrix: Monthly cash flow under rate shock vs. rent variance</p>
+          <table class="matrix">
             <thead>
               <tr>
                 <th>Rate \ Rent</th>
@@ -266,14 +379,14 @@
                 <th id="st_r2">+$150</th>
               </tr>
             </thead>
-            <tbody id="r_stress_body"></tbody>
+            <tbody id="r_stress_body" class="num"></tbody>
           </table>
-          <div class="cta-box">
-            <div>
-              <h3>Want the Offline Excel / Google Sheets Version?</h3>
-              <p>Includes 5-property side-by-side comparison, 10-year projection, and post-refinance BRRRR calculator. Pay What You Want ($0+).</p>
+          <div class="action-bar">
+            <div class="action-copy">
+              <h3>Offline Excel &amp; Google Sheets workbook</h3>
+              <p>Includes 5-property side-by-side comparison, 10-year projection, and post-refinance BRRRR math. Pay what you want ($0+).</p>
             </div>
-            <a class="btn-cta" href="https://wealthlab765.gumroad.com/l/rental-property-analyzer-2026" target="_blank" rel="noopener">Get Free Sheet ($0+) &rarr;</a>
+            <a class="btn" href="https://wealthlab765.gumroad.com/l/rental-property-analyzer-2026" target="_blank" rel="noopener">Download free Excel template</a>
           </div>
         </div>
       </div>
@@ -281,37 +394,37 @@
 
     <!-- TAB 2: SCHEDULE E TAX -->
     <section id="tab-tax" class="panel">
-      <div class="grid">
-        <div class="card">
-          <h2>1-5 Door Annual Income &amp; Basis</h2>
-          <div class="form-grid">
-            <div><label for="t_rent">Annual Gross Rent ($)</label><input id="t_rent" type="number" value="31800" min="0" step="500"></div>
-            <div><label for="t_interest">Mortgage Interest Paid ($/yr)</label><input id="t_interest" type="number" value="15100" min="0" step="100"></div>
-            <div><label for="t_tax">Property Taxes ($/yr)</label><input id="t_tax" type="number" value="3400" min="0" step="100"></div>
-            <div><label for="t_ins">Insurance ($/yr)</label><input id="t_ins" type="number" value="1500" min="0" step="100"></div>
-            <div><label for="t_repairs">Repairs, Maint. &amp; Supplies ($/yr)</label><input id="t_repairs" type="number" value="2800" min="0" step="100"></div>
-            <div><label for="t_pm">PM / Legal / Utilities / Other ($/yr)</label><input id="t_pm" type="number" value="2600" min="0" step="100"></div>
-            <div><label for="t_basis">Depreciable Building Basis ($)</label><input id="t_basis" type="number" value="228000" min="0" step="1000"></div>
-            <div><label for="t_marginal">Est. Marginal Tax Rate (%)</label><input id="t_marginal" type="number" value="24" min="0" max="50" step="1"></div>
+      <div class="workbench">
+        <div class="inputs-pane">
+          <h2 class="pane-title">1-5 door annual ledger</h2>
+          <div class="field-grid">
+            <div class="field"><label for="t_rent">Annual gross rent ($)</label><input id="t_rent" type="number" value="31800" min="0" step="500"></div>
+            <div class="field"><label for="t_interest">Mortgage interest ($/yr)</label><input id="t_interest" type="number" value="15100" min="0" step="100"></div>
+            <div class="field"><label for="t_tax">Property taxes ($/yr)</label><input id="t_tax" type="number" value="3400" min="0" step="100"></div>
+            <div class="field"><label for="t_ins">Insurance ($/yr)</label><input id="t_ins" type="number" value="1500" min="0" step="100"></div>
+            <div class="field"><label for="t_repairs">Repairs &amp; supplies ($/yr)</label><input id="t_repairs" type="number" value="2800" min="0" step="100"></div>
+            <div class="field"><label for="t_pm">PM, legal &amp; utilities ($/yr)</label><input id="t_pm" type="number" value="2600" min="0" step="100"></div>
+            <div class="field"><label for="t_basis">Depreciable building ($)</label><input id="t_basis" type="number" value="228000" min="0" step="1000"></div>
+            <div class="field"><label for="t_marginal">Marginal tax rate (%)</label><input id="t_marginal" type="number" value="24" min="0" max="50" step="1"></div>
           </div>
         </div>
-        <div class="card">
-          <h2>IRS Schedule E &amp; 27.5-Year Depreciation</h2>
-          <div class="kpi-grid">
-            <div class="kpi"><div class="k-label">Total Expenses</div><div id="t_out_exp" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">27.5-Yr Depreciation</div><div id="t_out_dep" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Net Taxable Income</div><div id="t_out_net" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Cash Flow Before Tax</div><div id="t_out_cf" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Est. Tax Shield Value</div><div id="t_out_shield" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Stessa Plus Saved</div><div class="k-val good">$144/yr</div></div>
+        <div class="outputs-pane">
+          <h2 class="pane-title">IRS Schedule E &amp; 27.5-year depreciation</h2>
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-label">Deductible expenses</div><div id="t_out_exp" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">27.5-yr depreciation</div><div id="t_out_dep" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Net taxable income</div><div id="t_out_net" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Pre-tax cash flow</div><div id="t_out_cf" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Est. depreciation shield</div><div id="t_out_shield" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Subscription avoided</div><div class="kpi-value num pos">$144/yr</div></div>
           </div>
-          <p style="font-size:13px; color:var(--muted);">Note: IRS residential rental property is generally depreciated straight-line over 27.5 years on the building value (excluding land). Verify with your CPA.</p>
-          <div class="cta-box">
-            <div>
-              <h3>Stop Paying $144/yr or Linking Bank Logins via Plaid</h3>
-              <p>2026 US Landlord Tax, Rent &amp; Schedule E Tracker (1-5 Doors): 120-row rent roll + 300-row expense log mapped to Form 1040 Schedule E Lines 5-19. One-time $24.</p>
+          <p style="font-size:13px; color:var(--slate); margin:0 0 18px;">Residential rental buildings (excluding land) are generally depreciated straight-line over 27.5 years. Confirm final basis with your CPA.</p>
+          <div class="action-bar">
+            <div class="action-copy">
+              <h3>Keep tax records offline without Plaid bank logins</h3>
+              <p>120-row rent roll + 300-row dropdown expense log mapped directly to IRS Form 1040 Schedule E Lines 5-19. One-time $24.</p>
             </div>
-            <a class="btn-cta" href="https://wealthlab765.gumroad.com/l/landlord-tax-schedule-e-2026" target="_blank" rel="noopener">Get Tax Tracker ($24) &rarr;</a>
+            <a class="btn" href="https://wealthlab765.gumroad.com/l/landlord-tax-schedule-e-2026" target="_blank" rel="noopener">Get Schedule E tracker — $24</a>
           </div>
         </div>
       </div>
@@ -319,52 +432,70 @@
 
     <!-- TAB 3: AIRBNB VS LTR -->
     <section id="tab-str" class="panel">
-      <div class="grid">
-        <div class="card">
-          <h2>Airbnb vs. Long-Term Rental Inputs</h2>
-          <div class="form-grid">
-            <div><label for="s_adr">Airbnb Avg Daily Rate ($/night)</label><input id="s_adr" type="number" value="215" min="0" step="5"></div>
-            <div><label for="s_occ">Avg Annual Occupancy (%)</label><input id="s_occ" type="number" value="62" min="0" max="100" step="1"></div>
-            <div><label for="s_fee">Platform + Cleaning/Turnover (%)</label><input id="s_fee" type="number" value="15" min="0" max="60" step="1"></div>
-            <div><label for="s_util">Extra STR Utilities &amp; Supplies ($/mo)</label><input id="s_util" type="number" value="420" min="0" step="20"></div>
-            <div><label for="s_furn">Furnishing &amp; Setup Budget ($)</label><input id="s_furn" type="number" value="22000" min="0" step="500"></div>
-            <div><label for="s_ltr">Comparable LTR Rent ($/mo)</label><input id="s_ltr" type="number" value="2450" min="0" step="50"></div>
-            <div><label for="s_debt">Monthly P&amp;I + Tax + Ins ($/mo)</label><input id="s_debt" type="number" value="2150" min="0" step="50"></div>
-            <div><label for="s_ltr_opex">LTR Vacancy + Maint + PM (%)</label><input id="s_ltr_opex" type="number" value="18" min="0" max="60" step="1"></div>
+      <div class="workbench">
+        <div class="inputs-pane">
+          <h2 class="pane-title">Short-term vs. long-term inputs</h2>
+          <div class="field-grid">
+            <div class="field"><label for="s_adr">Airbnb avg daily rate ($)</label><input id="s_adr" type="number" value="215" min="0" step="5"></div>
+            <div class="field"><label for="s_occ">Avg annual occupancy (%)</label><input id="s_occ" type="number" value="62" min="0" max="100" step="1"></div>
+            <div class="field"><label for="s_fee">Platform + turnover (%)</label><input id="s_fee" type="number" value="15" min="0" max="60" step="1"></div>
+            <div class="field"><label for="s_util">Extra STR utilities ($/mo)</label><input id="s_util" type="number" value="420" min="0" step="20"></div>
+            <div class="field"><label for="s_furn">Furnishing budget ($)</label><input id="s_furn" type="number" value="22000" min="0" step="500"></div>
+            <div class="field"><label for="s_ltr">Comparable LTR rent ($/mo)</label><input id="s_ltr" type="number" value="2450" min="0" step="50"></div>
+            <div class="field"><label for="s_debt">P&amp;I + tax + ins ($/mo)</label><input id="s_debt" type="number" value="2150" min="0" step="50"></div>
+            <div class="field"><label for="s_ltr_opex">LTR vac + maint + PM (%)</label><input id="s_ltr_opex" type="number" value="18" min="0" max="60" step="1"></div>
           </div>
         </div>
-        <div class="card">
-          <h2>Annual Comparison &amp; Furnishing Payback</h2>
-          <div class="kpi-grid">
-            <div class="kpi"><div class="k-label">Airbnb Gross / Yr</div><div id="s_out_gross" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Airbnb Net CF / Yr</div><div id="s_out_str_cf" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">LTR Net CF / Yr</div><div id="s_out_ltr_cf" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">STR Annual Spread</div><div id="s_out_spread" class="k-val">$0</div></div>
-            <div class="kpi"><div class="k-label">Furnishing Payback</div><div id="s_out_payback" class="k-val">0 mo</div></div>
-            <div class="kpi"><div class="k-label">Nights Booked / Yr</div><div id="s_out_nights" class="k-val">0</div></div>
+        <div class="outputs-pane">
+          <h2 class="pane-title">Annual spread &amp; furnishing payback</h2>
+          <div class="kpi-strip">
+            <div class="kpi-cell"><div class="kpi-label">Airbnb gross / yr</div><div id="s_out_gross" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Airbnb net CF / yr</div><div id="s_out_str_cf" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">LTR net CF / yr</div><div id="s_out_ltr_cf" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Annual STR spread</div><div id="s_out_spread" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Furnishing payback</div><div id="s_out_payback" class="kpi-value num">0 mo</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Nights booked / yr</div><div id="s_out_nights" class="kpi-value num">0</div></div>
           </div>
-          <p style="font-size:13px; color:var(--muted);">Flat occupancy hides winter troughs. Our full Excel model breaks down Jan-Dec seasonality, ADR shocks, and furnishing ROI month by month.</p>
-          <div class="cta-box">
-            <div>
-              <h3>Model 12-Month Seasonality &amp; ADR Shocks</h3>
-              <p>Get the 5-tab Airbnb &amp; Short-Term Rental Profit Analyzer (Excel + Google Sheets). One-time $29.</p>
+          <p style="font-size:13px; color:var(--slate); margin:0 0 18px;">A flat annual occupancy hides winter cash-flow troughs. Our 5-tab workbook models Jan-Dec seasonality and ADR drops month by month.</p>
+          <div class="action-bar">
+            <div class="action-copy">
+              <h3>12-month Airbnb seasonality &amp; payback workbook</h3>
+              <p>Compare short-term vs. long-term cash flow across peak and off-peak months in Excel or Google Sheets. One-time $29.</p>
             </div>
-            <a class="btn-cta" href="https://wealthlab765.gumroad.com/l/airbnb-str-profit-analyzer-2026" target="_blank" rel="noopener">Get Airbnb Model ($29) &rarr;</a>
+            <a class="btn" href="https://wealthlab765.gumroad.com/l/airbnb-str-profit-analyzer-2026" target="_blank" rel="noopener">Get Airbnb seasonality model — $29</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="suite-banner">
+    <div class="suite-strip" style="border-color: var(--spruce); background: var(--spruce-bg); margin-bottom: 14px;">
       <div>
-        <strong style="font-size:16px;">Want All 3 Offline Excel &amp; Google Sheets Templates Together?</strong>
-        <div style="font-size:13px; color:var(--muted);">Complete 2026 US Real Estate &amp; Landlord 3-in-1 Suite — Deal Analyzer + Schedule E Tax Tracker + Airbnb Seasonality Model (Save $20+).</div>
+        <strong style="font-size:15px; color:var(--spruce);">New: MetricSheet AutoBook 2026 — Offline Bank CSV/PDF to IRS Schedule E &amp; C Excel</strong>
+        <div style="font-size:13px; color:var(--ink);">Replace $360+/yr QuickBooks subscriptions. Drop Chase/BofA CSV or PDF statements locally into a 3-tab CPA-ready <code>.xlsx</code> workbook in 5 seconds. Windows .exe + Mac/Linux source.</div>
       </div>
-      <a class="btn-cta" href="https://wealthlab765.gumroad.com/l/complete-us-real-estate-suite-2026" target="_blank" rel="noopener">Get 3-in-1 Suite ($49) &rarr;</a>
+      <a class="btn" style="background:var(--spruce);" href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener">Get AutoBook 2026 — $49 once</a>
     </div>
 
+    <div class="suite-strip">
+      <div>
+        <strong style="font-size:15px;">Complete 2026 US Real Estate Investor &amp; Landlord 3-in-1 Suite</strong>
+        <div style="font-size:13px; color:var(--slate);">Deal Analyzer + Schedule E Tax Tracker + Airbnb Seasonality Model in one offline bundle (save $20+).</div>
+      </div>
+      <a class="btn" href="https://wealthlab765.gumroad.com/l/complete-us-real-estate-suite-2026" target="_blank" rel="noopener">Get 3-in-1 suite — $49</a>
+    </div>
+
+    <section style="margin-top:26px; padding:20px 22px; background:var(--paper); border:1px solid var(--rule);" aria-label="2026 Landlord &amp; LLC Tax FAQ">
+      <h2 style="font-size:16px; margin:0 0 12px; color:var(--ink);">2026 US Landlord &amp; Small LLC Tax Prep FAQ</h2>
+      <div style="display:grid; gap:12px; font-size:13.5px; color:var(--slate);">
+        <div><strong style="color:var(--ink);">What is the cleanest offline QuickBooks alternative for 1–5 doors?</strong><br>If you report on cash-basis IRS Schedule E or C, you do not need $35–$80/mo double-entry SaaS. <a href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener" style="color:var(--spruce); font-weight:600;">MetricSheet AutoBook 2026 ($49 one-time)</a> parses your bank CSV and PDF statements locally on your computer with zero Plaid logins.</div>
+        <div><strong style="color:var(--ink);">How do I separate Schedule E Repairs (Line 14) from CapEx?</strong><br>Routine fixes (plumbing leaks, appliance repair, turnover paint) belong on Line 14 for immediate deduction. Full replacements (new roof, full HVAC) must be capitalized and depreciated over 27.5 years.</div>
+        <div><strong style="color:var(--ink);">Can I start with a free Excel deal model first?</strong><br>Yes — grab our <a href="https://wealthlab765.gumroad.com/l/nqrido" target="_blank" rel="noopener" style="color:var(--spruce); font-weight:600;">2026 Rental Deal Analyzer ($0+ Pay What You Want)</a> on Gumroad or run numbers directly in the tabs above.</div>
+      </div>
+    </section>
+
     <footer>
-      Educational &amp; modeling tool only; not financial, tax, or legal advice. &copy; 2026 MetricSheet Studio.
+      <span>Educational &amp; modeling tool only; not financial, tax, or legal advice.</span>
+      <span>MetricSheet Studio &copy; 2026</span>
     </footer>
   </div>
 
@@ -416,7 +547,7 @@
 
       const cfEl = document.getElementById("r_out_cf");
       cfEl.textContent = fmtUSD(base.cf);
-      cfEl.className = "k-val " + (base.cf >= 100 ? "good" : base.cf >= 0 ? "warn" : "bad");
+      cfEl.className = "kpi-value num " + (base.cf >= 100 ? "pos" : base.cf >= 0 ? "warn" : "neg");
       document.getElementById("r_out_coc").textContent = coc.toFixed(2) + "%";
       document.getElementById("r_out_dscr").textContent = dscr.toFixed(2);
       document.getElementById("r_out_pi").textContent = fmtUSD(base.pi);
@@ -433,8 +564,8 @@
       tbody.innerHTML = rates.map((r) => {
         const cells = rents.map((rn) => {
           const cf = evalScenario(r, rn).cf;
-          const cls = cf >= 100 ? "good" : cf >= 0 ? "warn" : "bad";
-          return `<td class="${cls}"><strong>${fmtUSD(cf)}</strong></td>`;
+          const cls = cf >= 100 ? "cell-pos" : cf >= 0 ? "cell-warn" : "cell-neg";
+          return `<td class="${cls}">${fmtUSD(cf)}</td>`;
         }).join("");
         return `<tr><th>${r.toFixed(2)}%</th>${cells}</tr>`;
       }).join("");
@@ -485,16 +616,20 @@
       document.getElementById("s_out_ltr_cf").textContent = fmtUSD(ltrNet);
       const spEl = document.getElementById("s_out_spread");
       spEl.textContent = fmtUSD(spread);
-      spEl.className = "k-val " + (spread > 0 ? "good" : "bad");
+      spEl.className = "kpi-value num " + (spread > 0 ? "pos" : "neg");
       document.getElementById("s_out_payback").textContent = isFinite(paybackMo) ? paybackMo.toFixed(1) + " mo" : "N/A";
       document.getElementById("s_out_nights").textContent = nights + " nights";
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });

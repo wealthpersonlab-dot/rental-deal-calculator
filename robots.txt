@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wealthpersonlab-dot.github.io/rental-deal-calculator/sitemap.xml
