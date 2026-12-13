@@ -339,6 +339,7 @@
       <button class="tab-btn active" data-tab="tab-rental" role="tab" aria-selected="true">Rental &amp; BRRRR stress test</button>
       <button class="tab-btn" data-tab="tab-tax" role="tab" aria-selected="false">Schedule E tax &amp; depreciation</button>
       <button class="tab-btn" data-tab="tab-str" role="tab" aria-selected="false">Airbnb vs. long-term payback</button>
+      <button class="tab-btn" data-tab="tab-csv" role="tab" aria-selected="false">Bank CSV &rarr; IRS preview (free)</button>
     </nav>
 
     <!-- TAB 1: RENTAL & BRRRR -->
@@ -463,6 +464,56 @@
               <p>Compare short-term vs. long-term cash flow across peak and off-peak months in Excel or Google Sheets. One-time $29.</p>
             </div>
             <a class="btn" href="https://wealthlab765.gumroad.com/l/airbnb-str-profit-analyzer-2026" target="_blank" rel="noopener">Get Airbnb seasonality model — $29</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CLIENT-SIDE BANK CSV TO IRS PREVIEW -->
+    <section id="tab-csv" class="panel">
+      <div class="workbench">
+        <div class="inputs-pane">
+          <h2 class="pane-title">Test your bank CSV locally (0 uploads)</h2>
+          <div class="field-grid" style="grid-template-columns:1fr;">
+            <div class="field">
+              <label for="csv_schedule">Target IRS schedule</label>
+              <select id="csv_schedule" style="width:100%; padding:8px 10px; border:1px solid var(--rule-strong); border-radius:3px; background:var(--stone); color:var(--ink); font-size:14px;">
+                <option value="schedule_e">IRS Schedule E (Rental Real Estate — Lines 3, 5–19)</option>
+                <option value="schedule_c">IRS Schedule C (Sole Proprietor / LLC — Lines 1, 8–27a)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="csv_file">Upload bank CSV (Chase, BofA, Wells Fargo, Amex)</label>
+              <input id="csv_file" type="file" accept=".csv" style="padding:6px;">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" id="csv_sample_btn" class="btn" style="background:var(--stone-2); color:var(--ink); border:1px solid var(--rule-strong);">Load sample Chase CSV</button>
+            </div>
+            <p style="font-size:12.5px; color:var(--slate); margin:6px 0 0;">Runs 100% inside your browser tab. Your bank CSV never leaves your computer. Preview shows up to 10 categorized rows.</p>
+          </div>
+        </div>
+        <div class="outputs-pane">
+          <h2 class="pane-title">Auto-mapped IRS preview (first 10 rows)</h2>
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr);">
+            <div class="kpi-cell"><div class="kpi-label">Rows parsed</div><div id="csv_out_cnt" class="kpi-value num">0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Gross income</div><div id="csv_out_inc" class="kpi-value num pos">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Expenses</div><div id="csv_out_exp" class="kpi-value num">$0</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Needs review</div><div id="csv_out_rev" class="kpi-value num warn">0</div></div>
+          </div>
+          <div style="overflow-x:auto; margin-bottom:18px;">
+            <table class="stress-table" style="text-align:left; font-size:12.5px;">
+              <thead>
+                <tr><th>Date</th><th>Description</th><th style="text-align:right;">Amount</th><th>IRS Category</th><th>Line</th></tr>
+              </thead>
+              <tbody id="csv_preview_body"></tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <div class="action-copy">
+              <h3>Export unlimited CSV + PDF statements to 3-tab IRS Excel</h3>
+              <p>Get the offline Windows .exe + Mac/Linux source with SUMIFS dashboard, 12-month chart, and dropdowns. One-time $49.</p>
+            </div>
+            <a class="btn" href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener">Get AutoBook 2026 &mdash; $49 once</a>
           </div>
         </div>
       </div>
@@ -645,6 +696,120 @@
     calcRental();
     calcTax();
     calcStr();
+
+    // --- TAB 4: CLIENT-SIDE CSV PREVIEW ---
+    const SAMPLE_CSV = [
+      "Posting Date,Description,Amount",
+      "01/03/2026,ZELLE FROM TENANT UNIT 1A RENT,2450.00",
+      "01/05/2026,ROCKET MORTGAGE ESCROW & INTEREST,-1180.50",
+      "01/12/2026,THE HOME DEPOT #0412 SUPPLIES,-84.20",
+      "01/18/2026,PG&E ELECTRICITY UTILITY,-142.30",
+      "02/10/2026,STEADILY LANDLORD INSURANCE,-165.00",
+      "02/19/2026,JOE'S PLUMBING REPAIR LEAK,-320.00",
+      "03/14/2026,ZILLOW RENTAL MANAGER LISTING,-39.95",
+      "03/22/2026,UNKNOWN VENDOR #9941,-58.00",
+      "04/03/2026,STRIPE CLIENT INVOICE #1042,3200.00",
+      "04/14/2026,ADOBE CREATIVE CLOUD,-59.99"
+    ].join("\n");
+
+    let currentCsvText = SAMPLE_CSV;
+
+    function splitCsvRow(line) {
+      const res = [];
+      let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ""; }
+        else { cur += ch; }
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    function categorizeRow(desc, amt, sched) {
+      const d = desc.toLowerCase();
+      const isE = sched === "schedule_e";
+      if (amt >= 0) {
+        if (isE && /rent|tenant|airbnb|vrbo/.test(d)) return ["Rents Received", "Line 3", false];
+        if (!isE && /stripe|shopify|paypal|gumroad|invoice|client|deposit/.test(d)) return ["Gross Receipts", "Line 1", false];
+        return [isE ? "Rents Received" : "Gross Receipts", isE ? "Line 3" : "Line 1", true];
+      }
+      if (/transfer|autopay|owner draw/.test(d)) return ["Non-Deductible Transfer", "N/A", false];
+      if (isE) {
+        if (/mortgage|rocket|escrow/.test(d)) return ["Mortgage Interest", "Line 12", false];
+        if (/insurance|steadily|state farm/.test(d)) return ["Insurance", "Line 9", false];
+        if (/plumb|hvac|repair|handyman/.test(d)) return ["Repairs", "Line 14", false];
+        if (/home depot|lowes|hardware|supplies/.test(d)) return ["Supplies", "Line 15", false];
+        if (/electric|water|pg&e|comcast|internet|utility/.test(d)) return ["Utilities", "Line 17", false];
+        if (/zillow|apartments|ads/.test(d)) return ["Advertising", "Line 5", false];
+        if (/property tax|county tax/.test(d)) return ["Taxes", "Line 16", false];
+      } else {
+        if (/adobe|aws|microsoft|zoom|saas|software/.test(d)) return ["Office Expense", "Line 18", false];
+        if (/meta ads|google ads|zillow/.test(d)) return ["Advertising", "Line 8", false];
+        if (/upwork|fiverr|contractor/.test(d)) return ["Contract Labor", "Line 11", false];
+        if (/stripe fee|paypal fee|gumroad fee/.test(d)) return ["Commissions & Fees", "Line 10", false];
+        if (/home depot|amazon|supplies/.test(d)) return ["Supplies", "Line 22", false];
+        if (/pg&e|electric|comcast|internet/.test(d)) return ["Utilities", "Line 25", false];
+      }
+      return ["Needs Review", "Review", true];
+    }
+
+    function renderCsvPreview(text) {
+      const sched = document.getElementById("csv_schedule").value;
+      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return;
+      const headers = splitCsvRow(lines[0]).map((h) => h.toLowerCase());
+      const dIdx = Math.max(0, headers.findIndex((h) => h.includes("date")));
+      const descIdx = Math.max(1, headers.findIndex((h) => /desc|memo|payee|merchant/.test(h)));
+      const amtIdx = headers.findIndex((h) => /amount|total|net/.test(h));
+      const parsed = [];
+      let inc = 0, exp = 0, rev = 0;
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCsvRow(lines[i]);
+        if (cols.length <= Math.max(dIdx, descIdx)) continue;
+        const dt = cols[dIdx] || "";
+        const desc = cols[descIdx] || "";
+        const rawAmt = amtIdx >= 0 ? cols[amtIdx] : cols[cols.length - 1];
+        const amt = parseFloat(String(rawAmt || "").replace(/[$,]/g, ""));
+        if (!desc || isNaN(amt) || amt === 0) continue;
+        const [cat, ln, needsRev] = categorizeRow(desc, amt, sched);
+        if (amt > 0) inc += amt;
+        else if (cat !== "Non-Deductible Transfer") exp += Math.abs(amt);
+        if (needsRev) rev++;
+        parsed.push({ dt, desc, amt, cat, ln, needsRev });
+      }
+
+      document.getElementById("csv_out_cnt").textContent = String(parsed.length);
+      document.getElementById("csv_out_inc").textContent = fmtUSD(inc);
+      document.getElementById("csv_out_exp").textContent = fmtUSD(exp);
+      document.getElementById("csv_out_rev").textContent = String(rev);
+
+      const tbody = document.getElementById("csv_preview_body");
+      tbody.innerHTML = parsed.slice(0, 10).map((r) => {
+        const bg = r.needsRev ? "background:var(--amber-bg);" : "";
+        const amtCls = r.amt >= 0 ? "pos" : "";
+        return `<tr style="${bg}"><td>${r.dt}</td><td>${r.desc.slice(0, 32)}</td><td class="num ${amtCls}" style="text-align:right;">${fmtUSD(r.amt)}</td><td>${r.cat}</td><td>${r.ln}</td></tr>`;
+      }).join("");
+    }
+
+    document.getElementById("csv_schedule").addEventListener("change", () => renderCsvPreview(currentCsvText));
+    document.getElementById("csv_sample_btn").addEventListener("click", () => {
+      currentCsvText = SAMPLE_CSV;
+      renderCsvPreview(currentCsvText);
+    });
+    document.getElementById("csv_file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        currentCsvText = String(ev.target.result || "");
+        renderCsvPreview(currentCsvText);
+      };
+      reader.readAsText(f);
+    });
+    renderCsvPreview(currentCsvText);
   </script>
 </body>
 </html>
