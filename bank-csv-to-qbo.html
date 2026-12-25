@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Offline Bank CSV to .QBO (QuickBooks Web Connect) Converter | MetricSheet Studio</title>
+  <meta name="description" content="Convert Chase, Bank of America, Wells Fargo, or Amex CSV bank statements into a valid QuickBooks Web Connect (.QBO) file directly in your browser. 100% client-side, zero uploads, exact-cent tie-out check." />
+  <meta property="og:title" content="Free Offline Bank CSV to .QBO Converter (No Subscription)" />
+  <meta property="og:description" content="Generate standards-compliant QuickBooks Web Connect (.QBO) files with unique FITIDs and balance tie-out locally in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-qbo.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Offline Bank CSV to .QBO Converter",
+        "url": "https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-qbo.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "description": "100% client-side browser utility converting US bank CSV exports into QuickBooks Web Connect (.QBO / OFX 1.02 SGML) files with deterministic FITIDs and statement tie-out check.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MetricSheet AutoBook Pro",
+        "url": "https://wealthlab765.gumroad.com/l/autobook-pro-qbo-bookkeeper",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "Offline desktop batch bank PDF & CSV to QuickBooks (.QBO) converter with multi-month continuity audit, duplicate blocking, and 4-tab CPA reconciliation Excel.",
+        "offers": { "@type": "Offer", "price": "79.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this a safe offline alternative to DocuClipper or MoneyThumb?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both this browser preview and the MetricSheet AutoBook Pro desktop app run 100% locally on your computer with zero cloud uploads, protecting client bank PII."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does FITID prevent duplicate transactions in QuickBooks Online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every transaction receives a deterministic FITID fingerprint derived from its date, exact cent amount, description, and daily sequence. If you re-import overlapping statements, QuickBooks automatically ignores matching FITIDs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my client sends 12 to 36 months of bank PDF statements instead of CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use MetricSheet AutoBook Pro (offline desktop app, $0 Beta Trial or $79 one-time Founding License) to drop an entire multi-year folder of digital PDFs and CSVs, audit month-to-month continuity to $0.00, and export one clean .QBO file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --stone: #f6f7f5;
+      --stone-2: #edf0ec;
+      --ink: #14261e;
+      --slate: #52605a;
+      --rule: #dce2de;
+      --rule-strong: #b9c3bd;
+      --spruce: #0f6e4a;
+      --spruce-bg: #eaf5ef;
+      --amber: #9a5b13;
+      --amber-bg: #fdf5e7;
+      --crimson: #b42318;
+      --crimson-bg: #fdecec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-size: 13px;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .site-nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a.active { color: var(--ink); border-bottom-color: var(--spruce); }
+    .site-nav a:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .masthead-note { max-width: 440px; margin: 0; font-size: 14px; color: var(--slate); }
+    .workbench {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+    }
+    @media (max-width: 880px) { .workbench { grid-template-columns: 1fr; } }
+    .inputs-pane { padding: 22px; border-right: 1px solid var(--rule); }
+    @media (max-width: 880px) { .inputs-pane { border-right: none; border-bottom: 1px solid var(--rule); } }
+    .outputs-pane { padding: 22px 24px; }
+    .pane-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-stack { display: grid; gap: 11px; }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--spruce); background: var(--paper); }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell { padding: 11px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .kpi-label { font-size: 11.5px; color: var(--slate); margin-bottom: 3px; }
+    .kpi-value { font-size: 18px; font-weight: 700; }
+    .pos { color: var(--spruce); }
+    .neg { color: var(--crimson); }
+    .sub-heading { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+    table.ledger th, table.ledger td { border: 1px solid var(--rule); padding: 7px 9px; text-align: left; }
+    table.ledger th { background: var(--stone); color: var(--slate); font-weight: 600; }
+    table.ledger td.r, table.ledger th.r { text-align: right; }
+    .btn {
+      display: inline-block;
+      background: var(--spruce);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--ink); }
+    .btn-secondary { background: var(--stone-2); color: var(--ink); border: 1px solid var(--rule-strong); }
+    .btn-secondary:hover { background: var(--rule); }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--spruce-bg);
+      border: 1px solid var(--spruce);
+      border-left: 4px solid var(--spruce);
+    }
+    .action-copy h3 { margin: 0 0 3px; font-size: 15px; }
+    .action-copy p { margin: 0; font-size: 13px; color: var(--slate); max-width: 520px; }
+    .faq-box { margin-top: 24px; padding: 20px 22px; background: var(--paper); border: 1px solid var(--rule); }
+    .faq-box h2 { font-size: 16px; margin: 0 0 12px; }
+    .faq-grid { display: grid; gap: 12px; font-size: 13.5px; color: var(--slate); }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    footer a { color: var(--spruce); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="MetricSheet Studio tools">
+      <strong>MetricSheet Studio</strong>
+      <div class="site-nav-links">
+        <a href="./index.html">Rental &amp; Airbnb Ledger</a>
+        <a href="./bank-csv-to-schedule-e.html">CSV &rarr; IRS Preview</a>
+        <a href="./bank-csv-to-qbo.html" class="active" aria-current="page">CSV &rarr; .QBO Converter</a>
+        <a href="./freelance-1099-tax-estimator.html">1099 Tax Estimator</a>
+        <a href="https://github.com/wealthpersonlab-dot/n8n-finance-workflows" target="_blank" rel="noopener">n8n Workflows &#8599;</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <div class="brand">For Bookkeepers &amp; CPAs &mdash; 100% Local Browser Engine (Zero Uploads)</div>
+        <h1>Free Bank CSV to .QBO (QuickBooks) Converter</h1>
+      </div>
+      <p class="masthead-note">Generate a valid QuickBooks Web Connect (`.QBO`) file with unique `FITID` deduplication and balance tie-out locally in your browser. Free preview exports up to 25 rows.</p>
+    </header>
+
+    <main class="workbench">
+      <div class="inputs-pane">
+        <h2 class="pane-title">1. Statement &amp; QBO Account Setup</h2>
+        <div class="field-stack">
+          <div class="field">
+            <label for="q_file">Select bank CSV (Chase, BofA, Wells Fargo, Amex)</label>
+            <input id="q_file" type="file" accept=".csv" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="q_sample_btn" class="btn btn-secondary">Load sample Chase CSV</button>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_bank">Bank Preset (INTU.BID)</label>
+              <select id="q_bank">
+                <option value="2430|JPMorgan Chase">Chase (2430)</option>
+                <option value="10898|Bank of America">Bank of America (10898)</option>
+                <option value="3000|Wells Fargo">Wells Fargo (3000)</option>
+                <option value="3101|American Express">American Express (3101)</option>
+                <option value="2430|US Financial Institution">Generic US Bank</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q_type">Account Type</label>
+              <select id="q_type">
+                <option value="CHECKING">Checking</option>
+                <option value="SAVINGS">Savings</option>
+                <option value="CREDITCARD">Credit Card</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_acct">Account Last 4</label>
+              <input id="q_acct" type="text" value="4821" maxlength="16" />
+            </div>
+            <div class="field">
+              <label for="q_invert">Sign Direction</label>
+              <select id="q_invert">
+                <option value="no">Normal (charges negative)</option>
+                <option value="yes">Invert signs (CC CSV)</option>
+              </select>
+            </div>
+          </div>
+          <h2 class="pane-title" style="margin-top:6px;">2. Statement Tie-Out Check (Optional)</h2>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_beg">Beginning Balance ($)</label>
+              <input id="q_beg" type="number" value="10000.00" step="0.01" class="num" />
+            </div>
+            <div class="field">
+              <label for="q_end">Ending Balance ($)</label>
+              <input id="q_end" type="number" value="13600.06" step="0.01" class="num" />
+            </div>
+          </div>
+          <button type="button" id="q_download_btn" class="btn" style="width:100%; margin-top:4px;">Download .QBO File (Free — First 25 Rows)</button>
+        </div>
+      </div>
+
+      <div class="outputs-pane">
+        <h2 class="pane-title">Pre-Import Reconciliation &amp; FITID Preview</h2>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-label">Rows Parsed</div><div id="out_cnt" class="kpi-value num">0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Net Activity</div><div id="out_net" class="kpi-value num">$0.00</div></div>
+          <div class="kpi-cell"><div class="kpi-label">QBO Export Cap</div><div class="kpi-value num">25 rows</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Tie-Out Status</div><div id="out_rec" class="kpi-value num pos">RECONCILED</div></div>
+        </div>
+
+        <p class="sub-heading">Transactions Queued for .QBO Export (First 12 Shown)</p>
+        <div style="overflow-x:auto;">
+          <table class="ledger">
+            <thead>
+              <tr><th>Date</th><th>FITID (Dedupe Key)</th><th>Type</th><th>QBO Payee (32c)</th><th class="r">Amount</th></tr>
+            </thead>
+            <tbody id="q_tbody" class="num"></tbody>
+          </table>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-copy">
+            <h3>Have 12&ndash;36 months of client PDF &amp; CSV bank statements?</h3>
+            <p><strong>MetricSheet AutoBook Pro (Offline Desktop App)</strong> batch-processes an entire client folder in &lt;1 second (stress-tested on 5,220 rows), catches missing months &amp; $0.01 variances, blocks duplicates, and exports unlimited `.QBO` + 4-tab CPA Audit Excel. <strong>$0 Free Beta Trial</strong> or <strong>$79 Founding One-Time License</strong> (vs. MoneyThumb $549 / DocuClipper $1,332/yr).</p>
+          </div>
+          <a class="btn" href="https://wealthlab765.gumroad.com/l/autobook-pro-qbo-bookkeeper" target="_blank" rel="noopener">Try Free Beta / Get Pro ($79)</a>
+        </div>
+      </div>
+    </main>
+
+    <section class="faq-box" aria-label="CSV to QBO Converter FAQ">
+      <h2>Bookkeeper .QBO Conversion FAQ</h2>
+      <div class="faq-grid">
+        <div><strong style="color:var(--ink);">Does my client's CSV leave my computer?</strong><br>Never. The `.QBO` file is built 100% locally in your browser's JavaScript memory and downloaded straight to your disk.</div>
+        <div><strong style="color:var(--ink);">Why does AutoBook Pro focus on digital PDF &amp; CSV instead of fuzzy photo OCR?</strong><br>Senior bookkeepers never trust blind OCR that misreads decimal points. Digital text PDFs and CSVs tie out to exact `$0.00` balances every time.</div>
+        <div><strong style="color:var(--ink);">Can I test the desktop app on a real client file before paying $79?</strong><br>Yes. Grab the $0 Public Beta Trial on Gumroad to verify `.QBO` import into QuickBooks first.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bookkeeping utility only; verify imports against official bank statements. Not affiliated with Intuit Inc.</span>
+      <span>MetricSheet Studio &copy; 2026 &middot; <a href="mailto:wealth.person.lab@gmail.com">wealth.person.lab@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const fmtUSD = (v) => (v < 0 ? "-" : "") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const SAMPLE_CSV = [
+      "Posting Date,Description,Amount",
+      "01/03/2026,ZELLE FROM TENANT UNIT 1A RENT,2450.00",
+      "01/05/2026,ROCKET MORTGAGE ESCROW & INTEREST,-1180.50",
+      "01/12/2026,THE HOME DEPOT #0412 SUPPLIES,-84.20",
+      "01/18/2026,PG&E ELECTRICITY UTILITY,-142.30",
+      "02/10/2026,STEADILY LANDLORD INSURANCE,-165.00",
+      "02/19/2026,JOE'S PLUMBING REPAIR LEAK,-320.00",
+      "03/14/2026,ZILLOW RENTAL MANAGER LISTING,-39.95",
+      "03/22/2026,AT&T WIRELESS BUSINESS,-58.00",
+      "04/03/2026,STRIPE CLIENT INVOICE #1042,3200.00",
+      "04/14/2026,ADOBE CREATIVE CLOUD,-59.99"
+    ].join("\n");
+
+    let currentCsv = SAMPLE_CSV;
+    let parsedTxs = [];
+
+    function splitCsv(line) {
+      const out = []; let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') inQ = !inQ;
+        else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseDateToYMD(s) {
+      const t = String(s || "").trim();
+      let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) return `${m[1]}${m[2].padStart(2, "0")}${m[3].padStart(2, "0")}`;
+      m = t.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);
+      if (m) {
+        const yr = m[3].length === 2 ? "20" + m[3] : m[3];
+        return `${yr}${m[1].padStart(2, "0")}${m[2].padStart(2, "0")}`;
+      }
+      return null;
+    }
+
+    function sanitizeQbo(str, maxLen) {
+      const esc = String(str || "").replace(/[\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim()
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      if (esc.length <= maxLen) return esc;
+      let cut = esc.slice(0, maxLen);
+      const amp = cut.lastIndexOf("&");
+      if (amp !== -1 && !cut.slice(amp).includes(";")) cut = cut.slice(0, amp);
+      return cut.trim();
+    }
+
+    function hashFitid(ymd, cents, desc, seq) {
+      const str = `${ymd}|${cents}|${desc.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${seq}`;
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      const hex = ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0")).toUpperCase();
+      return ymd + hex;
+    }
+
+    function parseAll() {
+      const invert = document.getElementById("q_invert").value === "yes";
+      const lines = currentCsv.split(/\r?\n/).filter((l) => l.trim().length > 0 && !l.trim().startsWith("#"));
+      parsedTxs = [];
+      if (lines.length < 2) return;
+      const hdr = splitCsv(lines[0]).map((h) => h.toLowerCase());
+      const dIdx = Math.max(0, hdr.findIndex((h) => h.includes("date")));
+      const descIdx = Math.max(1, hdr.findIndex((h) => /desc|memo|payee|merchant|name/.test(h)));
+      const amtIdx = hdr.findIndex((h) => /amount|total|net/.test(h));
+
+      const daySeq = {};
+      let netCents = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCsv(lines[i]);
+        if (cols.length <= Math.max(dIdx, descIdx)) continue;
+        const ymd = parseDateToYMD(cols[dIdx]);
+        const desc = cols[descIdx] || "";
+        let rawAmt = amtIdx >= 0 ? cols[amtIdx] : cols[cols.length - 1];
+        let neg = false;
+        rawAmt = String(rawAmt || "").trim();
+        if (rawAmt.startsWith("(") && rawAmt.endsWith(")")) { neg = true; rawAmt = rawAmt.slice(1, -1); }
+        let val = parseFloat(rawAmt.replace(/[$,\s]/g, ""));
+        if (!ymd || !desc || isNaN(val) || val === 0) continue;
+        if (neg && val > 0) val = -val;
+        if (invert) val = -val;
+        const cents = Math.round(val * 100);
+        netCents += cents;
+        const key = `${ymd}|${cents}|${desc.toLowerCase()}`;
+        daySeq[key] = (daySeq[key] || 0) + 1;
+        parsedTxs.push({
+          ymd,
+          dtDisp: `${ymd.slice(0,4)}-${ymd.slice(4,6)}-${ymd.slice(6,8)}`,
+          desc,
+          name: sanitizeQbo(desc, 32),
+          memo: sanitizeQbo(desc, 255),
+          cents,
+          amt: cents / 100,
+          trntype: cents >= 0 ? "CREDIT" : "DEBIT",
+          fitid: hashFitid(ymd, cents, desc, daySeq[key])
+        });
+      }
+
+      document.getElementById("out_cnt").textContent = String(parsedTxs.length);
+      document.getElementById("out_net").textContent = fmtUSD(netCents / 100);
+
+      const beg = parseFloat(document.getElementById("q_beg").value);
+      const end = parseFloat(document.getElementById("q_end").value);
+      const recEl = document.getElementById("out_rec");
+      if (!isNaN(beg) && !isNaN(end)) {
+        const diff = (Math.round(beg * 100) + netCents - Math.round(end * 100)) / 100;
+        if (Math.abs(diff) < 0.005) {
+          recEl.textContent = "RECONCILED";
+          recEl.className = "kpi-value num pos";
+        } else {
+          recEl.textContent = "DIFF " + fmtUSD(diff);
+          recEl.className = "kpi-value num neg";
+        }
+      } else {
+        recEl.textContent = "N/A";
+        recEl.className = "kpi-value num";
+      }
+
+      document.getElementById("q_tbody").innerHTML = parsedTxs.slice(0, 12).map((t) => {
+        const cls = t.amt >= 0 ? "pos" : "";
+        return `<tr><td>${t.dtDisp}</td><td style="font-family:monospace;font-size:11px;">${t.fitid}</td><td>${t.trntype}</td><td>${t.name}</td><td class="r ${cls}">${fmtUSD(t.amt)}</td></tr>`;
+      }).join("");
+    }
+
+    function downloadQbo() {
+      if (!parsedTxs.length) return;
+      const exportRows = parsedTxs.slice(0, 25);
+      const [bid, org] = document.getElementById("q_bank").value.split("|");
+      const acctType = document.getElementById("q_type").value;
+      const acctId = (document.getElementById("q_acct").value || "0000").replace(/[^A-Za-z0-9]/g, "").slice(0, 22) || "0000";
+      const endVal = parseFloat(document.getElementById("q_end").value);
+      const ledgerBal = isNaN(endVal) ? (exportRows.reduce((s, t) => s + t.cents, 0) / 100) : endVal;
+      const ymds = exportRows.map((t) => t.ymd).sort();
+      const dtStart = ymds[0] + "000000";
+      const dtEnd = ymds[ymds.length - 1] + "235959";
+      const now = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+
+      const trnXml = exportRows.map((t) => [
+        "<STMTTRN>",
+        `<TRNTYPE>${t.trntype}`,
+        `<DTPOSTED>${t.ymd}120000`,
+        `<TRNAMT>${t.amt.toFixed(2)}`,
+        `<FITID>${t.fitid}`,
+        `<NAME>${t.name}`,
+        `<MEMO>${t.memo}`,
+        "</STMTTRN>"
+      ].join("\n")).join("\n");
+
+      const body = acctType === "CREDITCARD"
+        ? `<CREDITCARDMSGSRSV1>\n<CCSTMTTRNRS>\n<TRNUID>1001\n<STATUS>\n<CODE>0\n<SEVERITY>INFO\n</STATUS>\n<CCSTMTRS>\n<CURDEF>USD\n<CCACCTFROM>\n<ACCTID>${acctId}\n</CCACCTFROM>\n<BANKTRANLIST>\n<DTSTART>${dtStart}\n<DTEND>${dtEnd}\n${trnXml}\n</BANKTRANLIST>\n<LEDGERBAL>\n<BALAMT>${ledgerBal.toFixed(2)}\n<DTASOF>${dtEnd}\n</LEDGERBAL>\n</CCSTMTRS>\n</CCSTMTTRNRS>\n</CREDITCARDMSGSRSV1>`
+        : `<BANKMSGSRSV1>\n<STMTTRNRS>\n<TRNUID>1001\n<STATUS>\n<CODE>0\n<SEVERITY>INFO\n</STATUS>\n<STMTRS>\n<CURDEF>USD\n<BANKACCTFROM>\n<BANKID>021000021\n<ACCTID>${acctId}\n<ACCTTYPE>${acctType}\n</BANKACCTFROM>\n<BANKTRANLIST>\n<DTSTART>${dtStart}\n<DTEND>${dtEnd}\n${trnXml}\n</BANKTRANLIST>\n<LEDGERBAL>\n<BALAMT>${ledgerBal.toFixed(2)}\n<DTASOF>${dtEnd}\n</LEDGERBAL>\n</STMTRS>\n</STMTTRNRS>\n</BANKMSGSRSV1>`;
+
+      const qbo = [
+        "OFXHEADER:100", "DATA:OFXSGML", "VERSION:102", "SECURITY:NONE",
+        "ENCODING:USASCII", "CHARSET:1252", "COMPRESSION:NONE", "OLDFILEUID:NONE", "NEWFILEUID:NONE", "",
+        "<OFX>", "<SIGNONMSGSRSV1>", "<SONRS>", "<STATUS>", "<CODE>0", "<SEVERITY>INFO", "</STATUS>",
+        `<DTSERVER>${now}`, "<LANGUAGE>ENG", "<FI>", `<ORG>${sanitizeQbo(org, 32)}`, `<FID>${bid}`, "</FI>",
+        `<INTU.BID>${bid}`, "</SONRS>", "</SIGNONMSGSRSV1>", body, "</OFX>", ""
+      ].join("\n");
+
+      const blob = new Blob([qbo], { type: "application/vnd.intu.qbo" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MetricSheet_Preview_${acctType.toLowerCase()}_${acctId}.qbo`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("q_invert").addEventListener("change", parseAll);
+    document.getElementById("q_beg").addEventListener("input", parseAll);
+    document.getElementById("q_end").addEventListener("input", parseAll);
+    document.getElementById("q_download_btn").addEventListener("click", downloadQbo);
+    document.getElementById("q_sample_btn").addEventListener("click", () => {
+      currentCsv = SAMPLE_CSV;
+      document.getElementById("q_beg").value = "10000.00";
+      document.getElementById("q_end").value = "13600.06";
+      parseAll();
+    });
+    document.getElementById("q_file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => { currentCsv = String(ev.target.result || ""); parseAll(); };
+      r.readAsText(f);
+    });
+    parseAll();
+  </script>
+</body>
+</html>

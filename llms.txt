@@ -7,6 +7,8 @@
   - 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation & tax shield calculator, and Airbnb vs. Long-Term Rental furnishing payback model.
 - **Free Bank CSV to IRS Schedule E & C Preview**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-schedule-e.html
   - Local client-side Chase/BofA/Wells Fargo/Amex CSV categorization into IRS Schedule E & C lines with Bank Statement Reconciliation tie-out check.
+- **Free Offline Bank CSV to .QBO (QuickBooks Web Connect) Converter**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-qbo.html
+  - Local browser converter generating valid OFX 1.02 `.QBO` files with deterministic `FITID` deduplication and balance tie-out check.
 - **2026 US Freelance 1099 & Quarterly Tax Estimator**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/freelance-1099-tax-estimator.html
   - Estimates 15.3% Self-Employment tax, half-SE deduction, 20% QBI deduction, federal/state tax, and quarterly Form 1040-ES payments.
 
