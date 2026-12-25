@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Bank CSV to IRS Schedule E &amp; C Preview (Offline) | MetricSheet Studio</title>
+  <meta name="description" content="Convert Chase, Bank of America, Wells Fargo, or Amex bank CSV exports into an IRS Schedule E or Schedule C preview directly in your browser. 100% client-side, zero uploads, zero Plaid logins." />
+  <meta property="og:title" content="Free Bank CSV to IRS Schedule E &amp; C Preview — 100% Offline" />
+  <meta property="og:description" content="Test bank CSV categorization and statement reconciliation tie-out locally in your browser with zero logins." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-schedule-e.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Bank CSV to IRS Schedule E & C Preview",
+        "url": "https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-schedule-e.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "description": "100% client-side browser preview that maps US bank CSV exports to IRS Form 1040 Schedule E and Schedule C lines with a bank statement reconciliation check.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MetricSheet AutoBook 2026",
+        "url": "https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "Offline desktop app converting unlimited bank CSV and PDF statements into a 3-tab IRS Schedule E or Schedule C Excel workbook with bank statement reconciliation.",
+        "offers": { "@type": "Offer", "price": "49.00", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this bank CSV to Schedule E tool upload my bank transactions to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The preview runs 100% locally in JavaScript inside your browser tab. Your CSV file never leaves your computer and no bank login or Plaid connection is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which US bank CSV formats work with the Schedule E & C preview?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any standard CSV export containing Date, Description (or Payee/Memo), and Amount columns—including Chase, Bank of America, Wells Fargo, Capital One, and American Express."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I verify my categorized CSV matches my bank statement balance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter your statement Beginning Balance and Ending Balance in the Reconciliation Check fields. The tool compares Beginning Balance plus net parsed transactions against your Ending Balance to catch missing or duplicate rows."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --stone: #f6f7f5;
+      --stone-2: #edf0ec;
+      --ink: #14261e;
+      --slate: #52605a;
+      --rule: #dce2de;
+      --rule-strong: #b9c3bd;
+      --spruce: #0f6e4a;
+      --spruce-bg: #eaf5ef;
+      --amber: #9a5b13;
+      --amber-bg: #fdf5e7;
+      --crimson: #b42318;
+      --crimson-bg: #fdecec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-size: 13px;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .site-nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a.active { color: var(--ink); border-bottom-color: var(--spruce); }
+    .site-nav a:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .masthead-note { max-width: 420px; margin: 0; font-size: 14px; color: var(--slate); }
+    .workbench {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+    }
+    @media (max-width: 880px) { .workbench { grid-template-columns: 1fr; } }
+    .inputs-pane { padding: 22px; border-right: 1px solid var(--rule); }
+    @media (max-width: 880px) { .inputs-pane { border-right: none; border-bottom: 1px solid var(--rule); } }
+    .outputs-pane { padding: 22px 24px; }
+    .pane-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-stack { display: grid; gap: 12px; }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--spruce); background: var(--paper); }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell { padding: 11px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .kpi-label { font-size: 11.5px; color: var(--slate); margin-bottom: 3px; }
+    .kpi-value { font-size: 18px; font-weight: 700; }
+    .pos { color: var(--spruce); }
+    .warn { color: var(--amber); }
+    .neg { color: var(--crimson); }
+    .sub-heading { font-size: 13px; font-weight: 700; margin: 0 0 8px; color: var(--ink); }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+    table.ledger th, table.ledger td {
+      border: 1px solid var(--rule);
+      padding: 8px 9px;
+      text-align: left;
+    }
+    table.ledger th { background: var(--stone); color: var(--slate); font-weight: 600; }
+    table.ledger td.r, table.ledger th.r { text-align: right; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--spruce-bg);
+      border: 1px solid var(--spruce);
+      border-left: 4px solid var(--spruce);
+    }
+    .action-copy h3 { margin: 0 0 3px; font-size: 15px; color: var(--ink); }
+    .action-copy p { margin: 0; font-size: 13px; color: var(--slate); max-width: 520px; }
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--spruce); }
+    .btn:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .btn-secondary {
+      background: var(--stone-2);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+    }
+    .btn-secondary:hover { background: var(--rule); }
+    .faq-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+    .faq-box h2 { font-size: 16px; margin: 0 0 12px; }
+    .faq-grid { display: grid; gap: 12px; font-size: 13.5px; color: var(--slate); }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    footer a { color: var(--spruce); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="MetricSheet Studio tools">
+      <strong>MetricSheet Studio</strong>
+      <div class="site-nav-links">
+        <a href="./index.html">Rental &amp; Airbnb Ledger</a>
+        <a href="./bank-csv-to-schedule-e.html" class="active" aria-current="page">Bank CSV &rarr; IRS Preview</a>
+        <a href="./freelance-1099-tax-estimator.html">1099 Tax Estimator</a>
+        <a href="https://github.com/wealthpersonlab-dot/n8n-finance-workflows" target="_blank" rel="noopener">Free n8n Workflows &#8599;</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <div class="brand">100% Client-Side &mdash; Zero Server Uploads &mdash; Zero Plaid Logins</div>
+        <h1>Free Bank CSV to IRS Schedule E &amp; C Preview</h1>
+      </div>
+      <p class="masthead-note">Drop a Chase, BofA, Wells Fargo, or Amex CSV export to preview IRS line mapping and check statement reconciliation locally in your browser.</p>
+    </header>
+
+    <main class="workbench">
+      <div class="inputs-pane">
+        <h2 class="pane-title">1. Choose schedule &amp; load CSV</h2>
+        <div class="field-stack">
+          <div class="field">
+            <label for="csv_schedule">Target IRS schedule</label>
+            <select id="csv_schedule">
+              <option value="schedule_e">IRS Schedule E (Rental Real Estate &mdash; Lines 3, 5&ndash;19)</option>
+              <option value="schedule_c">IRS Schedule C (Sole Proprietor / LLC &mdash; Lines 1, 8&ndash;27a)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="csv_file">Select bank CSV file</label>
+            <input id="csv_file" type="file" accept=".csv" />
+          </div>
+          <div>
+            <button type="button" id="csv_sample_btn" class="btn btn-secondary">Load sample Chase CSV</button>
+          </div>
+
+          <h2 class="pane-title" style="margin-top:10px;">2. Bank Statement Reconciliation (Optional)</h2>
+          <div class="field-pair">
+            <div class="field">
+              <label for="rec_beg">Beginning balance ($)</label>
+              <input id="rec_beg" type="number" value="10000.00" step="0.01" class="num" />
+            </div>
+            <div class="field">
+              <label for="rec_end">Ending balance ($)</label>
+              <input id="rec_end" type="number" value="13600.06" step="0.01" class="num" />
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--slate); margin:0;">Compares Beginning Balance + Net CSV Activity against your PDF statement Ending Balance so missing or duplicate lines never reach your CPA.</p>
+        </div>
+      </div>
+
+      <div class="outputs-pane">
+        <h2 class="pane-title">Auto-mapped IRS preview &amp; tie-out</h2>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-label">Rows parsed</div><div id="out_cnt" class="kpi-value num">0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Gross income</div><div id="out_inc" class="kpi-value num pos">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Deductible exp</div><div id="out_exp" class="kpi-value num">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Needs review</div><div id="out_rev" class="kpi-value num warn">0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Statement tie-out</div><div id="out_rec" class="kpi-value num pos">RECONCILED</div></div>
+        </div>
+
+        <p class="sub-heading">IRS Line Totals (Grouped Preview)</p>
+        <div style="overflow-x:auto;">
+          <table class="ledger">
+            <thead>
+              <tr><th>IRS Line</th><th>Category</th><th class="r">Tx Count</th><th class="r">Total ($)</th></tr>
+            </thead>
+            <tbody id="summary_body" class="num"></tbody>
+          </table>
+        </div>
+
+        <p class="sub-heading">Transaction Preview (First 12 Rows)</p>
+        <div style="overflow-x:auto;">
+          <table class="ledger">
+            <thead>
+              <tr><th>Date</th><th>Description</th><th class="r">Amount</th><th>IRS Category</th><th>Line</th></tr>
+            </thead>
+            <tbody id="preview_body" class="num"></tbody>
+          </table>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-copy">
+            <h3>Need unlimited CSV + PDF statements &amp; a 3-tab CPA Excel workbook?</h3>
+            <p><strong>MetricSheet AutoBook 2026 v1.1 ($49 one-time)</strong> runs offline on Windows (.exe) and Mac/Linux, converts CSV &amp; digital PDF statements, and outputs a formula-verified Excel file with built-in Bank Statement Reconciliation.</p>
+          </div>
+          <a class="btn" style="background:var(--spruce);" href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener">Get AutoBook 2026 &mdash; $49 once</a>
+        </div>
+      </div>
+    </main>
+
+    <section class="faq-box" aria-label="Bank CSV to Schedule E and C FAQ">
+      <h2>Bank CSV to Schedule E &amp; C FAQ</h2>
+      <div class="faq-grid">
+        <div><strong style="color:var(--ink);">Does my CSV get uploaded anywhere?</strong><br>No. Every line is parsed locally in your browser memory. Close or refresh the tab and all data is gone.</div>
+        <div><strong style="color:var(--ink);">Why does Bank Statement Reconciliation matter?</strong><br>When you download multiple monthly CSVs, overlapping date ranges or skipped lines silently break your tax totals. Tying out Beginning Balance + Net Transactions = Ending Balance catches gaps before you file.</div>
+        <div><strong style="color:var(--ink);">What if my bank only gives me PDF statements?</strong><br>This free browser preview reads `.csv` files. <a href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener" style="color:var(--spruce); font-weight:600;">MetricSheet AutoBook 2026 ($49 one-time)</a> parses both CSV and text-based PDF bank statements offline and exports a formatted 3-tab `.xlsx` workbook.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Educational &amp; bookkeeping organization tool only; not tax, legal, or accounting advice.</span>
+      <span>MetricSheet Studio &copy; 2026 &middot; <a href="mailto:wealth.person.lab@gmail.com">wealth.person.lab@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const fmtUSD = (v) => {
+      const sign = v < 0 ? "-" : "";
+      return sign + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    const SAMPLE_CSV = [
+      "Posting Date,Description,Amount",
+      "01/03/2026,ZELLE FROM TENANT UNIT 1A RENT,2450.00",
+      "01/05/2026,ROCKET MORTGAGE ESCROW & INTEREST,-1180.50",
+      "01/12/2026,THE HOME DEPOT #0412 SUPPLIES,-84.20",
+      "01/18/2026,PG&E ELECTRICITY UTILITY,-142.30",
+      "02/10/2026,STEADILY LANDLORD INSURANCE,-165.00",
+      "02/19/2026,JOE'S PLUMBING REPAIR LEAK,-320.00",
+      "03/14/2026,ZILLOW RENTAL MANAGER LISTING,-39.95",
+      "03/22/2026,UNKNOWN VENDOR #9941,-58.00",
+      "04/03/2026,STRIPE CLIENT INVOICE #1042,3200.00",
+      "04/14/2026,ADOBE CREATIVE CLOUD,-59.99"
+    ].join("\n");
+
+    let currentCsvText = SAMPLE_CSV;
+
+    function splitCsvRow(line) {
+      const res = [];
+      let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ""; }
+        else { cur += ch; }
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    function categorizeRow(desc, amt, sched) {
+      const d = desc.toLowerCase();
+      const isE = sched === "schedule_e";
+      if (amt >= 0) {
+        if (isE && /rent|tenant|airbnb|vrbo/.test(d)) return ["Rents Received", "Line 3", false];
+        if (!isE && /stripe|shopify|paypal|gumroad|invoice|client|deposit/.test(d)) return ["Gross Receipts", "Line 1", false];
+        return [isE ? "Rents Received" : "Gross Receipts", isE ? "Line 3" : "Line 1", true];
+      }
+      if (/transfer|autopay|owner draw|credit card payment/.test(d)) return ["Non-Deductible Transfer", "N/A", false];
+      if (isE) {
+        if (/mortgage|rocket|escrow/.test(d)) return ["Mortgage Interest", "Line 12", false];
+        if (/insurance|steadily|state farm|geico/.test(d)) return ["Insurance", "Line 9", false];
+        if (/plumb|hvac|repair|handyman|roof/.test(d)) return ["Repairs", "Line 14", false];
+        if (/home depot|lowes|hardware|supplies/.test(d)) return ["Supplies", "Line 15", false];
+        if (/electric|water|pg&e|comcast|internet|utility/.test(d)) return ["Utilities", "Line 17", false];
+        if (/zillow|apartments|ads/.test(d)) return ["Advertising", "Line 5", false];
+        if (/property tax|county tax/.test(d)) return ["Taxes", "Line 16", false];
+        if (/hoa|management|property mgr/.test(d)) return ["Management Fees", "Line 11", false];
+      } else {
+        if (/adobe|aws|microsoft|zoom|saas|software|google workspace/.test(d)) return ["Office Expense", "Line 18", false];
+        if (/meta ads|google ads|zillow|linkedin/.test(d)) return ["Advertising", "Line 8", false];
+        if (/upwork|fiverr|contractor/.test(d)) return ["Contract Labor", "Line 11", false];
+        if (/stripe fee|paypal fee|gumroad fee/.test(d)) return ["Commissions & Fees", "Line 10", false];
+        if (/home depot|amazon|supplies|staples/.test(d)) return ["Supplies", "Line 22", false];
+        if (/pg&e|electric|comcast|internet|verizon|t-mobile/.test(d)) return ["Utilities", "Line 25", false];
+        if (/insurance|hiscox|next ins/.test(d)) return ["Insurance", "Line 15", false];
+      }
+      return ["Needs Review", "Review", true];
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderAll() {
+      const sched = document.getElementById("csv_schedule").value;
+      const lines = currentCsvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return;
+      const headers = splitCsvRow(lines[0]).map((h) => h.toLowerCase());
+      const dIdx = Math.max(0, headers.findIndex((h) => h.includes("date")));
+      const descIdx = Math.max(1, headers.findIndex((h) => /desc|memo|payee|merchant/.test(h)));
+      const amtIdx = headers.findIndex((h) => /amount|total|net/.test(h));
+
+      const parsed = [];
+      const groups = new Map();
+      let inc = 0, exp = 0, rev = 0, netSum = 0;
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitCsvRow(lines[i]);
+        if (cols.length <= Math.max(dIdx, descIdx)) continue;
+        const dt = cols[dIdx] || "";
+        const desc = cols[descIdx] || "";
+        const rawAmt = amtIdx >= 0 ? cols[amtIdx] : cols[cols.length - 1];
+        const amt = parseFloat(String(rawAmt || "").replace(/[$,]/g, ""));
+        if (!desc || isNaN(amt) || amt === 0) continue;
+
+        const [cat, ln, needsRev] = categorizeRow(desc, amt, sched);
+        netSum += amt;
+        if (amt > 0) inc += amt;
+        else if (cat !== "Non-Deductible Transfer") exp += Math.abs(amt);
+        if (needsRev) rev++;
+        parsed.push({ dt, desc, amt, cat, ln, needsRev });
+
+        const key = ln + "||" + cat;
+        const g = groups.get(key) || { ln, cat, cnt: 0, total: 0 };
+        g.cnt += 1;
+        g.total += amt;
+        groups.set(key, g);
+      }
+
+      document.getElementById("out_cnt").textContent = String(parsed.length);
+      document.getElementById("out_inc").textContent = fmtUSD(inc);
+      document.getElementById("out_exp").textContent = fmtUSD(exp);
+      document.getElementById("out_rev").textContent = String(rev);
+
+      const beg = parseFloat(document.getElementById("rec_beg").value);
+      const end = parseFloat(document.getElementById("rec_end").value);
+      const recEl = document.getElementById("out_rec");
+      if (!isNaN(beg) && !isNaN(end)) {
+        const diff = (beg + netSum) - end;
+        if (Math.abs(diff) < 0.01) {
+          recEl.textContent = "RECONCILED";
+          recEl.className = "kpi-value num pos";
+        } else {
+          recEl.textContent = "DIFF " + fmtUSD(diff);
+          recEl.className = "kpi-value num neg";
+        }
+      } else {
+        recEl.textContent = "N/A";
+        recEl.className = "kpi-value num";
+      }
+
+      const sumRows = Array.from(groups.values()).sort((a, b) => a.ln.localeCompare(b.ln));
+      document.getElementById("summary_body").innerHTML = sumRows.map((g) => {
+        const cls = g.total >= 0 ? "pos" : "";
+        return `<tr><td>${escapeHtml(g.ln)}</td><td>${escapeHtml(g.cat)}</td><td class="r">${g.cnt}</td><td class="r ${cls}">${fmtUSD(g.total)}</td></tr>`;
+      }).join("");
+
+      document.getElementById("preview_body").innerHTML = parsed.slice(0, 12).map((r) => {
+        const bg = r.needsRev ? "background:var(--amber-bg);" : "";
+        const amtCls = r.amt >= 0 ? "pos" : "";
+        return `<tr style="${bg}"><td>${escapeHtml(r.dt)}</td><td>${escapeHtml(r.desc.slice(0, 38))}</td><td class="r ${amtCls}">${fmtUSD(r.amt)}</td><td>${escapeHtml(r.cat)}</td><td>${escapeHtml(r.ln)}</td></tr>`;
+      }).join("");
+    }
+
+    document.getElementById("csv_schedule").addEventListener("change", renderAll);
+    document.getElementById("rec_beg").addEventListener("input", renderAll);
+    document.getElementById("rec_end").addEventListener("input", renderAll);
+    document.getElementById("csv_sample_btn").addEventListener("click", () => {
+      currentCsvText = SAMPLE_CSV;
+      document.getElementById("rec_beg").value = "10000.00";
+      document.getElementById("rec_end").value = "13600.06";
+      renderAll();
+    });
+    document.getElementById("csv_file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        currentCsvText = String(ev.target.result || "");
+        renderAll();
+      };
+      reader.readAsText(f);
+    });
+    renderAll();
+  </script>
+</body>
+</html>

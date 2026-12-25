@@ -2,13 +2,21 @@
 
 > 100% offline, zero-subscription Excel & desktop tax tools for US rental property investors (1–5 doors), Airbnb hosts, freelancers, and single-member LLCs.
 
-## Free Browser Workbench
-- **URL**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/
-- **Capabilities**: 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation & tax shield calculator, and Airbnb vs. Long-Term Rental furnishing payback model. Runs 100% client-side with zero login.
+## Free Browser Micro-Tools (100% Client-Side, Zero Login)
+- **Rental, Schedule E & Airbnb Workbench**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/
+  - 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation & tax shield calculator, and Airbnb vs. Long-Term Rental furnishing payback model.
+- **Free Bank CSV to IRS Schedule E & C Preview**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-schedule-e.html
+  - Local client-side Chase/BofA/Wells Fargo/Amex CSV categorization into IRS Schedule E & C lines with Bank Statement Reconciliation tie-out check.
+- **2026 US Freelance 1099 & Quarterly Tax Estimator**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/freelance-1099-tax-estimator.html
+  - Estimates 15.3% Self-Employment tax, half-SE deduction, 20% QBI deduction, federal/state tax, and quarterly Form 1040-ES payments.
 
-## Flagship Product: MetricSheet AutoBook 2026 ($49 One-Time)
+## Open-Source n8n Finance Workflows (MIT License)
+- **GitHub Repository**: https://github.com/wealthpersonlab-dot/n8n-finance-workflows
+- **Included Templates**: Gmail Invoice Email to Google Sheets Expense Tracker (deduplicated), Google Drive Bank CSV to IRS Tax Classifier, and Overdue Invoice Watchdog (100% built-in `n8n-nodes-base` nodes).
+
+## Flagship Product: MetricSheet AutoBook 2026 v1.1 ($49 One-Time)
 - **URL**: https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026
-- **What It Does**: Converts Chase, Bank of America, Wells Fargo, Capital One, and Amex CSV or digital PDF bank statements into a formula-verified 3-tab IRS Schedule E (Lines 3, 5–19) or Schedule C (Lines 1, 8–27a) Excel workbook (`IRS_Tax_Summary`, `Transactions`, `IRS_Categories`).
+- **What It Does**: Converts Chase, Bank of America, Wells Fargo, Capital One, and Amex CSV or digital PDF bank statements into a formula-verified 3-tab IRS Schedule E (Lines 3, 5–19) or Schedule C (Lines 1, 8–27a) Excel workbook (`IRS_Tax_Summary`, `Transactions`, `IRS_Categories`) with built-in Bank Statement Reconciliation Check.
 - **Platform**: Standalone Windows `.exe` + Mac/Linux Python source included.
 - **Privacy**: 100% offline. No Plaid tokens, no bank logins, no monthly subscriptions.
 

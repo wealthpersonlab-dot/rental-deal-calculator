@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="RkhUX37o0YALpvHXluQutgIZql0ndqqQHgkbCJbzmBs" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MetricSheet Studio — 2026 US Rental Property, Schedule E &amp; Airbnb Ledger</title>
@@ -88,8 +87,31 @@
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 20px 20px 64px;
     }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-size: 13px;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .site-nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a.active { color: var(--ink); border-bottom-color: var(--spruce); }
+    .site-nav a:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
     .masthead {
       display: flex;
       flex-wrap: wrap;
@@ -328,6 +350,15 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="site-nav" aria-label="MetricSheet Studio tools">
+      <strong>MetricSheet Studio</strong>
+      <div class="site-nav-links">
+        <a href="./index.html" class="active" aria-current="page">Rental &amp; Airbnb Ledger</a>
+        <a href="./bank-csv-to-schedule-e.html">Bank CSV &rarr; IRS Preview</a>
+        <a href="./freelance-1099-tax-estimator.html">1099 Tax Estimator</a>
+        <a href="https://github.com/wealthpersonlab-dot/n8n-finance-workflows" target="_blank" rel="noopener">Free n8n Workflows &#8599;</a>
+      </div>
+    </nav>
     <header class="masthead">
       <div>
         <div class="brand">MetricSheet Studio &mdash; Client-Side Underwriting Workbench</div>

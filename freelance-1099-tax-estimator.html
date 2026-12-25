@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Freelance 1099 &amp; Quarterly Estimated Tax Calculator | MetricSheet Studio</title>
+  <meta name="description" content="Free 2026 US 1099-NEC and Solo LLC tax calculator. Estimate Self-Employment tax (15.3%), QBI 20% deduction, federal and state tax, and quarterly IRS payments locally in your browser." />
+  <meta property="og:title" content="2026 Freelance 1099 &amp; Quarterly Estimated Tax Calculator" />
+  <meta property="og:description" content="Client-side 1099-NEC Self-Employment tax, QBI deduction, and quarterly payment estimator. Zero signup." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wealthpersonlab-dot.github.io/rental-deal-calculator/freelance-1099-tax-estimator.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026 US Freelance 1099 & Quarterly Estimated Tax Calculator",
+        "url": "https://wealthpersonlab-dot.github.io/rental-deal-calculator/freelance-1099-tax-estimator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "description": "Estimates 2026 US 1099-NEC Self-Employment tax (15.3%), half-SE deduction, QBI 20% deduction, federal and state income tax, and quarterly IRS estimated tax payments.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much should a 1099 freelancer set aside for taxes in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most US freelancers and single-member LLCs set aside 25% to 30% of net Schedule C profit to cover the 15.3% Self-Employment tax plus federal and state income taxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the quarterly estimated tax due dates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IRS Form 1040-ES quarterly payments are due April 15 (Q1), June 15 (Q2), September 15 (Q3), and January 15 of the following year (Q4)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Schedule C expenses lower my 1099 tax bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every dollar of ordinary and necessary Schedule C business expenses reduces both your 15.3% Self-Employment tax base and your federal/state income tax base."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --stone: #f6f7f5;
+      --stone-2: #edf0ec;
+      --ink: #14261e;
+      --slate: #52605a;
+      --rule: #dce2de;
+      --rule-strong: #b9c3bd;
+      --spruce: #0f6e4a;
+      --spruce-bg: #eaf5ef;
+      --amber: #9a5b13;
+      --amber-bg: #fdf5e7;
+      --crimson: #b42318;
+      --crimson-bg: #fdecec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-size: 13px;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .site-nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a.active { color: var(--ink); border-bottom-color: var(--spruce); }
+    .site-nav a:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .masthead-note { max-width: 420px; margin: 0; font-size: 14px; color: var(--slate); }
+    .workbench {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+    }
+    @media (max-width: 880px) { .workbench { grid-template-columns: 1fr; } }
+    .inputs-pane { padding: 22px; border-right: 1px solid var(--rule); }
+    @media (max-width: 880px) { .inputs-pane { border-right: none; border-bottom: 1px solid var(--rule); } }
+    .outputs-pane { padding: 22px 24px; }
+    .pane-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-stack { display: grid; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--spruce); background: var(--paper); }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+    @media (max-width: 560px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell { padding: 12px 14px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .kpi-label { font-size: 12px; color: var(--slate); margin-bottom: 4px; }
+    .kpi-value { font-size: 20px; font-weight: 700; }
+    .pos { color: var(--spruce); }
+    .warn { color: var(--amber); }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    table.ledger th, table.ledger td {
+      border: 1px solid var(--rule);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    table.ledger th { background: var(--stone); color: var(--slate); font-weight: 600; }
+    table.ledger td.r, table.ledger th.r { text-align: right; }
+    .sub-heading { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--spruce-bg);
+      border: 1px solid var(--spruce);
+      border-left: 4px solid var(--spruce);
+    }
+    .action-copy h3 { margin: 0 0 3px; font-size: 15px; }
+    .action-copy p { margin: 0; font-size: 13px; color: var(--slate); max-width: 520px; }
+    .btn {
+      display: inline-block;
+      background: var(--spruce);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--ink); }
+    .btn:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .faq-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+    .faq-box h2 { font-size: 16px; margin: 0 0 12px; }
+    .faq-grid { display: grid; gap: 12px; font-size: 13.5px; color: var(--slate); }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    footer a { color: var(--spruce); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="MetricSheet Studio tools">
+      <strong>MetricSheet Studio</strong>
+      <div class="site-nav-links">
+        <a href="./index.html">Rental &amp; Airbnb Ledger</a>
+        <a href="./bank-csv-to-schedule-e.html">Bank CSV &rarr; IRS Preview</a>
+        <a href="./freelance-1099-tax-estimator.html" class="active" aria-current="page">1099 Tax Estimator</a>
+        <a href="https://github.com/wealthpersonlab-dot/n8n-finance-workflows" target="_blank" rel="noopener">Free n8n Workflows &#8599;</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <div class="brand">Schedule C &amp; Form 1040-ES Planning &mdash; Runs Locally</div>
+        <h1>2026 Freelance 1099 &amp; Quarterly Tax Estimator</h1>
+      </div>
+      <p class="masthead-note">Estimate 15.3% Self-Employment tax, QBI 20% deduction, and exact quarterly set-aside amounts for US freelancers and single-member LLCs.</p>
+    </header>
+
+    <main class="workbench">
+      <div class="inputs-pane">
+        <h2 class="pane-title">1099 &amp; Schedule C inputs</h2>
+        <div class="field-stack">
+          <div class="field">
+            <label for="f_gross">Annual 1099-NEC / gross receipts ($)</label>
+            <input id="f_gross" type="number" value="95000" min="0" step="1000" class="num" />
+          </div>
+          <div class="field">
+            <label for="f_exp">Deductible Schedule C expenses ($)</label>
+            <input id="f_exp" type="number" value="18000" min="0" step="500" class="num" />
+          </div>
+          <div class="field">
+            <label for="f_status">Filing status</label>
+            <select id="f_status">
+              <option value="single">Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+              <option value="hoh">Head of Household</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f_w2">Other W-2 taxable wages ($)</label>
+            <input id="f_w2" type="number" value="0" min="0" step="1000" class="num" />
+          </div>
+          <div class="field">
+            <label for="f_state">Estimated state income tax rate (%)</label>
+            <input id="f_state" type="number" value="5.0" min="0" max="15" step="0.25" class="num" />
+          </div>
+          <div class="field">
+            <label for="f_qbi">Apply 20% QBI deduction (Section 199A)?</label>
+            <select id="f_qbi">
+              <option value="yes">Yes (standard sole prop / LLC)</option>
+              <option value="no">No (skip QBI)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="outputs-pane">
+        <h2 class="pane-title">Estimated 2026 tax breakdown</h2>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-label">Net Schedule C profit</div><div id="out_net" class="kpi-value num">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Quarterly payment (x4)</div><div id="out_qtr" class="kpi-value num warn">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Invoice set-aside rate</div><div id="out_rate" class="kpi-value num">0%</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Self-Employment tax</div><div id="out_se" class="kpi-value num">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Federal + State tax</div><div id="out_inc" class="kpi-value num">$0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Est. take-home profit</div><div id="out_take" class="kpi-value num pos">$0</div></div>
+        </div>
+
+        <p class="sub-heading">Line-by-Line Calculation Summary</p>
+        <table class="ledger">
+          <thead>
+            <tr><th>Component</th><th class="r">Estimated Amount</th></tr>
+          </thead>
+          <tbody id="detail_body" class="num"></tbody>
+        </table>
+
+        <p class="sub-heading">IRS Form 1040-ES Quarterly Due Dates</p>
+        <table class="ledger">
+          <thead>
+            <tr><th>Quarter</th><th>Income Period</th><th>IRS Due Date</th><th class="r">Est. Payment</th></tr>
+          </thead>
+          <tbody id="qtr_body" class="num"></tbody>
+        </table>
+
+        <div class="action-bar">
+          <div class="action-copy">
+            <h3>Missing Schedule C deductions costs ~30 cents per dollar</h3>
+            <p>Turn a full year of bank CSV or PDF statements into a 3-tab IRS Schedule C Excel workbook offline in 5 seconds &mdash; no QuickBooks subscription, no Plaid logins.</p>
+          </div>
+          <a class="btn" href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener">Get AutoBook 2026 &mdash; $49 once</a>
+        </div>
+      </div>
+    </main>
+
+    <section class="faq-box" aria-label="1099 Tax Calculator FAQ">
+      <h2>2026 1099-NEC &amp; Schedule C Tax FAQ</h2>
+      <div class="faq-grid">
+        <div><strong style="color:var(--ink);">Why is Self-Employment tax applied to 92.35% of net profit?</strong><br>The IRS allows self-employed taxpayers to deduct the employer-equivalent half of FICA (7.65%) before calculating the 15.3% SE tax (12.4% Social Security up to the wage cap + 2.9% Medicare).</div>
+        <div><strong style="color:var(--ink);">How do I organize bank expenses for Schedule C before quarterly deadlines?</strong><br>Try our <a href="./bank-csv-to-schedule-e.html" style="color:var(--spruce); font-weight:600;">Free Bank CSV &rarr; IRS Preview</a> in your browser, or use <a href="https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026" target="_blank" rel="noopener" style="color:var(--spruce); font-weight:600;">MetricSheet AutoBook 2026 ($49 one-time)</a> to export a reconciled 3-tab Excel file locally.</div>
+        <div><strong style="color:var(--ink);">Is this exact for every state and credit?</strong><br>No. It models standard deduction, half-SE deduction, simplified QBI, and federal marginal brackets for planning purposes. Confirm final filings with your CPA.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Educational estimate only; not tax, legal, or accounting advice.</span>
+      <span>MetricSheet Studio &copy; 2026 &middot; <a href="mailto:wealth.person.lab@gmail.com">wealth.person.lab@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const fmtUSD = (v) => "$" + Math.round(Math.max(0, v)).toLocaleString("en-US");
+    const num = (id) => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+
+    const BRACKETS = {
+      single: { std: 15000, steps: [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]] },
+      mfj:    { std: 30000, steps: [[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [Infinity, 0.37]] },
+      hoh:    { std: 22500, steps: [[17000, 0.10], [64850, 0.12], [103350, 0.22], [197300, 0.24], [250500, 0.32], [626350, 0.35], [Infinity, 0.37]] }
+    };
+
+    function calcFedTax(taxable, status) {
+      if (taxable <= 0) return 0;
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of BRACKETS[status].steps) {
+        const slice = Math.min(taxable, cap) - prev;
+        if (slice > 0) tax += slice * rate;
+        if (taxable <= cap) break;
+        prev = cap;
+      }
+      return tax;
+    }
+
+    function calc1099() {
+      const gross = num("f_gross");
+      const exp = num("f_exp");
+      const status = document.getElementById("f_status").value;
+      const w2 = num("f_w2");
+      const stateRate = num("f_state") / 100;
+      const useQbi = document.getElementById("f_qbi").value === "yes";
+
+      const netProfit = Math.max(0, gross - exp);
+      const seBase = netProfit * 0.9235;
+      const ssCap = 176100;
+      const ssRoom = Math.max(0, ssCap - w2);
+      const ssTax = Math.min(seBase, ssRoom) * 0.124;
+      const medTax = seBase * 0.029;
+      const seTax = ssTax + medTax;
+      const halfSeDed = seTax * 0.5;
+
+      const agi = w2 + netProfit - halfSeDed;
+      const stdDed = BRACKETS[status].std;
+      const preQbiTaxable = Math.max(0, agi - stdDed);
+      const qbiDed = useQbi ? Math.min(Math.max(0, netProfit - halfSeDed) * 0.20, preQbiTaxable * 0.20) : 0;
+      const taxableInc = Math.max(0, preQbiTaxable - qbiDed);
+
+      const fedTotal = calcFedTax(taxableInc, status);
+      const fedW2Only = calcFedTax(Math.max(0, w2 - stdDed), status);
+      const fedOn1099 = Math.max(0, fedTotal - fedW2Only);
+      const stateTax = Math.max(0, netProfit - halfSeDed) * stateRate;
+
+      const total1099Tax = seTax + fedOn1099 + stateTax;
+      const quarterly = total1099Tax / 4;
+      const setAsidePct = netProfit > 0 ? (total1099Tax / netProfit) * 100 : 0;
+      const takeHome = Math.max(0, netProfit - total1099Tax);
+
+      document.getElementById("out_net").textContent = fmtUSD(netProfit);
+      document.getElementById("out_qtr").textContent = fmtUSD(quarterly);
+      document.getElementById("out_rate").textContent = setAsidePct.toFixed(1) + "%";
+      document.getElementById("out_se").textContent = fmtUSD(seTax);
+      document.getElementById("out_inc").textContent = fmtUSD(fedOn1099 + stateTax);
+      document.getElementById("out_take").textContent = fmtUSD(takeHome);
+
+      document.getElementById("detail_body").innerHTML = [
+        ["Net Schedule C Profit (Gross - Expenses)", fmtUSD(netProfit)],
+        ["Self-Employment Tax (12.4% SS + 2.9% Medicare on 92.35%)", fmtUSD(seTax)],
+        ["Deductible Half of SE Tax (Form 1040 Schedule 1)", "-" + fmtUSD(halfSeDed)],
+        ["QBI 20% Deduction (Section 199A)", "-" + fmtUSD(qbiDed)],
+        ["Estimated Federal Income Tax on 1099 Profit", fmtUSD(fedOn1099)],
+        ["Estimated State Income Tax", fmtUSD(stateTax)],
+        ["<strong>Total Estimated Annual 1099 Tax</strong>", "<strong>" + fmtUSD(total1099Tax) + "</strong>"]
+      ].map(([k, v]) => `<tr><td>${k}</td><td class="r">${v}</td></tr>`).join("");
+
+      document.getElementById("qtr_body").innerHTML = [
+        ["Q1", "Jan 1 &ndash; Mar 31", "April 15, 2026", fmtUSD(quarterly)],
+        ["Q2", "Apr 1 &ndash; May 31", "June 15, 2026", fmtUSD(quarterly)],
+        ["Q3", "Jun 1 &ndash; Aug 31", "September 15, 2026", fmtUSD(quarterly)],
+        ["Q4", "Sep 1 &ndash; Dec 31", "January 15, 2027", fmtUSD(quarterly)]
+      ].map(([q, p, d, a]) => `<tr><td>${q}</td><td>${p}</td><td>${d}</td><td class="r">${a}</td></tr>`).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calc1099));
+    document.querySelectorAll("select").forEach((el) => el.addEventListener("change", calc1099));
+    calc1099();
+  </script>
+</body>
+</html>
