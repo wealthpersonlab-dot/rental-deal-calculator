@@ -297,6 +297,7 @@
             <input id="q_file" type="file" accept=".pdf,.csv" />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="q_sample_pdf_btn" class="btn btn-secondary" style="border-color:var(--spruce); color:var(--spruce);">Load sample bank PDF (1-click)</button>
             <button type="button" id="q_sample_btn" class="btn btn-secondary">Load sample Chase CSV</button>
           </div>
           <div class="field-pair">
@@ -713,6 +714,14 @@
     document.getElementById("q_beg").addEventListener("input", renderFromRaw);
     document.getElementById("q_end").addEventListener("input", renderFromRaw);
     document.getElementById("q_download_btn").addEventListener("click", downloadQbo);
+    const SAMPLE_PDF_B64 = "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9Db3VyaWVyIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0NvbnRlbnRzIDkgMCBSIC9NZWRpYUJveCBbIDAgMCA2MTIgNzkyIF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA1IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA3MjkKPj4Kc3RyZWFtCkdhc2JYRGY7KyEmQjxXJTtrMj5lQ1QhIUJrImVQKjNILl4qMy5QaG9XYC5lQy5CPjNVQUVyQ1FULThsYEJwLmpLK0RjJF41TDVscEpfNWw9Y2MkNiFBRG0wUSFiR2JnITsuPEJOIShzUmJyPmV0UnJSJWddNWNRJW4tQkdNIWJNVmZkPWM6Zzs2RT8+PiFrLV9CSV0wIkJZdDspMEpOUlxyM1pOTiI2THR1WThyMjJkLiYlWGgrLW9ZPmgxJD4yNlZtOzstJmJuRHAuZ3MqPiFPNERhbWgvZVtrYSMyZFtYRXFsKzhVVWAndU9iSGJCPVk6dUZGUls4cmwlXiU1RScxKlsqXl1wKVgjSUE7NFcrU29oJVllO1I0MTsyQzJXRWBCaWJlTSc+LTpObk81UikzSFdfQE1qTUoua0xIKzZpSXRHTCs8OixGUEU8RXFNUFIuIjVTVW5WMT5QbiJbZlk5REVWQUInRnFPVidbNS02Qi8qUGNSby5aTDw9QCRXOHVrJG5QRE9cLV5oIzlrbiQ7IiQzM1lITVczTDtgVyhvP0QhLGY/J1xlVjNoUyssYjYqc1ImKCE+TS5iUkJrPzAsOGwzJFcvLTFpMSMoPydGJ0JcNE43RVIxZG9AVXReWktSJjEpI1srcCc2blE+ZU5kSSdYM3VPIWEkdU0qSDY5XXRdOE0hZFQ+RjBIN0dTOHQ0N2M8JEFTN0BYVSNNV0dUL11CQF0xNz9IWG90RkBsRU01V0FULHVQQTEzL3VGTEg/TzVbXT4oR1tgRVMhRT0iRm1mWklFUWQmJzldQWRrNihJaCIzY2FUdSZRMmElOCg2Sjc3S0EjKTFeTmVVIXRpQkw8OjN1KTEqJTQqY19hUyhfTyQ2amFkS3JyNj0scClyOkU7UFRhaCZGKVtCbExRQ2smRUdmcSVbb3AqYm5OP2EyXHAyMWckNiUrI0xkUD9ZTzcyOiZ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMzMSAwMDAwMCBuIAowMDAwMDAwNDM2IDAwMDAwIG4gCjAwMDAwMDA2MjkgMDAwMDAgbiAKMDAwMDAwMDY5NyAwMDAwMCBuIAowMDAwMDAwOTU4IDAwMDAwIG4gCjAwMDAwMDEwMTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8OGEwNTM3NGRkYmNiMTg1YTkxYzExMWQzOTFmNjcyMmE+PDhhMDUzNzRkZGJjYjE4NWE5MWMxMTFkMzkxZjY3MjJhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMTgzNgolJUVPRgo=";
+    document.getElementById("q_sample_pdf_btn").addEventListener("click", async () => {
+      const bin = atob(SAMPLE_PDF_B64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const file = new File([arr], "sample_chase_statement_jan2026.pdf", { type: "application/pdf" });
+      await parsePdfFile(file);
+    });
     document.getElementById("q_sample_btn").addEventListener("click", () => {
       showBanner("", "");
       document.getElementById("q_beg").value = "10000.00";
