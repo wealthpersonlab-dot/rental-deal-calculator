@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert American Express (Amex) PDF Statement to .QBO Offline — Free | MetricSheet Studio</title>
+  <meta name="description" content="Convert American Express Business Gold, Platinum, and Blue Business Plus digital PDF statements to QuickBooks (.QBO, INTU.BID 3101) offline with automatic credit card sign-inversion." />
+  <meta property="og:title" content="Convert American Express (Amex) PDF Statement to .QBO Offline — Free | MetricSheet Studio" />
+  <meta property="og:description" content="Convert American Express Business Gold, Platinum, and Blue Business Plus digital PDF statements to QuickBooks (.QBO, INTU.BID 3101) offline with automatic credit card sign-inversion." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://wealthpersonlab-dot.github.io/rental-deal-calculator/amex-pdf-to-qbo.html" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Convert American Express (Amex) PDF Statements to .QBO Offline",
+      "url": "https://wealthpersonlab-dot.github.io/rental-deal-calculator/amex-pdf-to-qbo.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "description": "Convert American Express Business Gold, Platinum, and Blue Business Plus digital PDF statements to QuickBooks (.QBO, INTU.BID 3101) offline with automatic credit card sign-inversion.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "MetricSheet AutoBook Pro",
+      "url": "https://wealthlab765.gumroad.com/l/autobook-pro-qbo-bookkeeper",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "Offline American Express PDF & CSV to QuickBooks (.QBO) converter with multi-month continuity audit and exact-cent tie-out. Solo Lifetime ($39) or Firm Batch ($79).",
+      "offers": {
+        "@type": "Offer",
+        "price": "39.00",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do Amex charges import backwards into QuickBooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "American Express exports charges as positive numbers, whereas QuickBooks Web Connect expects expenses as negative numbers. Leaving Sign Direction set to 'Invert signs (CC stmt)' fixes this automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for Amex Business Gold, Platinum, and Blue Business Plus PDFs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, any digital text-layer PDF or CSV downloaded from americanexpress.com works locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert 12 months of Amex PDFs at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the free browser tool to test 15 rows, or unlock the one-time $39 Solo Offline App (or $49 Done-For-You 24h cleanup) for unlimited multi-month batches."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --stone: #f6f7f5;
+      --stone-2: #edf0ec;
+      --ink: #14261e;
+      --slate: #52605a;
+      --rule: #dce2de;
+      --rule-strong: #b9c3bd;
+      --spruce: #0f6e4a;
+      --spruce-bg: #eaf5ef;
+      --amber: #9a5b13;
+      --amber-bg: #fdf5e7;
+      --crimson: #b42318;
+      --crimson-bg: #fdecec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 64px; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      font-size: 13px;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .site-nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a.active { color: var(--ink); border-bottom-color: var(--spruce); }
+    .site-nav a:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { font-size: 13px; font-weight: 600; color: var(--spruce); margin-bottom: 6px; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .masthead-note { max-width: 450px; margin: 0; font-size: 14px; color: var(--slate); }
+    .privacy-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: var(--spruce-bg);
+      border: 1px solid var(--spruce);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .status-banner {
+      display: none;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .status-banner.err { border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson); }
+    .status-banner.ok { border-color: var(--spruce); background: var(--spruce-bg); color: var(--spruce); }
+    .workbench {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+    }
+    @media (max-width: 880px) { .workbench { grid-template-columns: 1fr; } }
+    .inputs-pane { padding: 22px; border-right: 1px solid var(--rule); }
+    @media (max-width: 880px) { .inputs-pane { border-right: none; border-bottom: 1px solid var(--rule); } }
+    .outputs-pane { padding: 22px 24px; }
+    .pane-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-stack { display: grid; gap: 11px; }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--spruce); background: var(--paper); }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell { padding: 11px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .kpi-label { font-size: 11.5px; color: var(--slate); margin-bottom: 3px; }
+    .kpi-value { font-size: 18px; font-weight: 700; }
+    .pos { color: var(--spruce); }
+    .neg { color: var(--crimson); }
+    .sub-heading { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+    table.ledger th, table.ledger td { border: 1px solid var(--rule); padding: 7px 9px; text-align: left; }
+    table.ledger th { background: var(--stone); color: var(--slate); font-weight: 600; }
+    table.ledger td.r, table.ledger th.r { text-align: right; }
+    .btn {
+      display: inline-block;
+      background: var(--spruce);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .btn:hover { background: var(--ink); }
+    .btn:focus-visible { outline: 2px solid var(--spruce); outline-offset: 2px; }
+    .btn-secondary { background: var(--stone-2); color: var(--ink); border: 1px solid var(--rule-strong); }
+    .btn-secondary:hover { background: var(--rule); }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--spruce-bg);
+      border: 1px solid var(--spruce);
+      border-left: 4px solid var(--spruce);
+    }
+    .action-copy h3 { margin: 0 0 3px; font-size: 15px; }
+    .action-copy p { margin: 0; font-size: 13px; color: var(--slate); max-width: 530px; }
+    .faq-box { margin-top: 24px; padding: 20px 22px; background: var(--paper); border: 1px solid var(--rule); }
+    .faq-box h2 { font-size: 16px; margin: 0 0 12px; }
+    .faq-grid { display: grid; gap: 12px; font-size: 13.5px; color: var(--slate); }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    footer a { color: var(--spruce); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="MetricSheet Studio tools">
+      <strong>MetricSheet Studio</strong>
+      <div class="site-nav-links">
+        <a href="./index.html">Rental &amp; Airbnb Ledger</a>
+        <a href="./bank-csv-to-schedule-e.html">CSV &rarr; IRS Preview</a>
+        <a href="./bank-csv-to-qbo.html" class="active" aria-current="page">PDF / CSV &rarr; .QBO</a>
+        <a href="./freelance-1099-tax-estimator.html">1099 Tax Estimator</a>
+        <a href="https://github.com/wealthpersonlab-dot/qbo-statement-audit" target="_blank" rel="noopener">Open-Source CLI &#8599;</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <div class="brand">Pre-Configured for American Express Credit Card (INTU.BID 3101) — Offline</div>
+        <h1>Convert American Express (Amex) PDF Statements to .QBO Offline</h1>
+      </div>
+      <p class="masthead-note">Amex credit card statements print purchases as positive numbers and payments as negative — the opposite of what QuickBooks expects. This page pre-selects Credit Card mode and sign inversion locally.</p>
+    </header>
+
+    <div class="privacy-pill">
+      <span><strong>Privacy Proof:</strong> Zero server uploads, zero Plaid logins, zero cookies. Load this page, turn off your Wi-Fi, and convert client bank PDFs 100% locally.</span>
+      <span style="font-size:12px; color:var(--slate);">Digital text PDFs &amp; CSVs (no fuzzy OCR)</span>
+    </div>
+
+    <div id="status_banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <main class="workbench">
+      <div class="inputs-pane">
+        <h2 class="pane-title">1. Load Bank PDF or CSV Statement</h2>
+        <div class="field-stack">
+          <div class="field">
+            <label for="q_file">Select digital bank PDF (.pdf) or CSV (.csv)</label>
+            <input id="q_file" type="file" accept=".pdf,.csv" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="q_sample_pdf_btn" class="btn btn-secondary" style="border-color:var(--spruce); color:var(--spruce);">Load sample bank PDF (1-click)</button>
+            <button type="button" id="q_sample_btn" class="btn btn-secondary">Load sample Chase CSV</button>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_bank">Bank Preset (INTU.BID)</label>
+              <select id="q_bank">
+                <option value="2430|JPMorgan Chase">Chase (2430)</option>
+                <option value="10898|Bank of America">Bank of America (10898)</option>
+                <option value="3000|Wells Fargo">Wells Fargo (3000)</option>
+                <option value="3101|American Express" selected>American Express (3101)</option>
+                <option value="2430|US Financial Institution">Generic US Bank</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q_type">Account Type</label>
+              <select id="q_type">
+                <option value="CHECKING">Checking</option>
+                <option value="SAVINGS">Savings</option>
+                <option value="CREDITCARD" selected>Credit Card</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_acct">Account Last 4</label>
+              <input id="q_acct" type="text" value="4821" maxlength="16" />
+            </div>
+            <div class="field">
+              <label for="q_invert">Sign Direction</label>
+              <select id="q_invert">
+                <option value="no">Normal (charges negative)</option>
+                <option value="yes" selected>Invert signs (CC stmt)</option>
+              </select>
+            </div>
+          </div>
+          <h2 class="pane-title" style="margin-top:6px;">2. Exact-Cent Tie-Out Check</h2>
+          <div class="field-pair">
+            <div class="field">
+              <label for="q_beg">Beginning Balance ($)</label>
+              <input id="q_beg" type="number" value="10000.00" step="0.01" class="num" />
+            </div>
+            <div class="field">
+              <label for="q_end">Ending Balance ($)</label>
+              <input id="q_end" type="number" value="13600.06" step="0.01" class="num" />
+            </div>
+          </div>
+          <button type="button" id="q_download_btn" class="btn" style="width:100%; margin-top:4px;">Download .QBO File (Free &mdash; First 15 Rows)</button>
+        </div>
+      </div>
+
+      <div class="outputs-pane">
+        <h2 class="pane-title">Pre-Import Reconciliation &amp; FITID Preview</h2>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-label">Rows Parsed</div><div id="out_cnt" class="kpi-value num">0</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Net Activity</div><div id="out_net" class="kpi-value num">$0.00</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Free Preview Cap</div><div class="kpi-value num">15 rows</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Tie-Out Status</div><div id="out_rec" class="kpi-value num pos">RECONCILED</div></div>
+        </div>
+
+        <p class="sub-heading">Transactions Queued for .QBO Export (First 15 Shown)</p>
+        <div style="overflow-x:auto;">
+          <table class="ledger">
+            <thead>
+              <tr><th>Date</th><th>FITID (Dedupe Key)</th><th>Type</th><th>QBO Payee (32c)</th><th class="r">Amount</th></tr>
+            </thead>
+            <tbody id="q_tbody" class="num"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; margin-bottom:16px; background:var(--stone); border:1px solid var(--rule-strong); font-size:12.5px;">
+          <span style="color:var(--ink);"><strong>Testing on a real statement?</strong> Tell us in 10 seconds if QBO imported cleanly or if a bank PDF missed a row:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-secondary" style="padding:6px 11px; font-size:12px;" href="mailto:wealth.person.lab@gmail.com?subject=AutoBook%20QBO%20Import%20Worked!&body=Bank%20tested%3A%20%0AQuickBooks%20version%20(QBO%2FDesktop)%3A%20%0AAny%20notes%3A%20">QBO Import Worked &#10003;</a>
+            <a class="btn btn-secondary" style="padding:6px 11px; font-size:12px;" href="mailto:wealth.person.lab@gmail.com?subject=Missing%20Bank%20PDF%20Layout%20Request&body=US%20Bank%20name%3A%20%0AAccount%20type%20(Checking%2FCredit%20Card)%3A%20%0A(Feel%20free%20to%20attach%201%20redacted%20sample%20page%20with%20no%20client%20info%20-%20we%20add%20digital%20PDF%20rules%20free%20in%2048h)">Report Bank PDF Layout (Free Fix)</a>
+          </div>
+        </div>
+
+        <div class="action-bar" style="align-items:flex-start;">
+          <div class="action-copy" style="flex:1 1 320px;">
+            <h3>Choose How You Want to Clear Your Client Bank PDFs</h3>
+            <p><strong>Option A &mdash; DIY Offline App ($39 once):</strong> Zero-install Win/Mac/Chromebook offline web app (zero Windows SmartScreen warnings, unlimited multi-month PDF &amp; CSV to `.QBO` + CSV). Firm Pack ($79) adds Windows `.exe` + 4-tab CPA Audit Excel.<br><strong>Option B &mdash; Done-For-You 24h Cleanup ($49 flat):</strong> Too busy in January? Order direct checkout &mdash; we convert &amp; tie out up to 12 months of redacted digital PDFs to `$0.00` `.QBO` + Excel in 24 hours (100% refund if not reconciled to `$0.00`; files permanently deleted within 24h).</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:230px;">
+            <a class="btn" href="https://wealthlab765.gumroad.com/l/autobook-pro-qbo-bookkeeper" target="_blank" rel="noopener">DIY Offline App &mdash; $39 Once</a>
+            <a class="btn btn-secondary" style="border-color:var(--ink); color:var(--ink);" href="https://wealthlab765.gumroad.com/l/dfy-bank-pdf-to-qbo" target="_blank" rel="noopener">24h Done-For-You Cleanup &mdash; $49</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="faq-box" aria-label="American Express Guide">
+      <h2>American Express PDF to QuickBooks (.QBO) Guide &amp; Polarity Fix</h2>
+      <div class="faq-grid">
+        <div><strong style="color:var(--ink);">Fixing the Amex credit card sign-inversion trap</strong><br>Amex statements list charges as positive amounts (e.g. $142.30) and payments/credits as negative (-$500.00). QuickBooks .QBO credit card imports expect charges negative — pre-enabled here via Sign Direction.</div>
+        <div><strong style="color:var(--ink);">Official Amex INTU.BID 3101 &amp; CREDITCARD OFX block</strong><br>Generates proper &lt;CREDITCARDMSGSRSV1&gt; / &lt;CCSTMTRS&gt; OFX 1.02 XML/SGML structure with INTU.BID 3101 so QuickBooks maps directly to your credit card liability account.</div>
+        <div><strong style="color:var(--ink);">Employee card sub-totals without double counting</strong><br>Amex Business statements include per-cardholder subtotals. Check the exact-cent tie-out box to ensure subtotals are never imported alongside individual charges.</div>
+      </div>
+    </section>
+
+    <section class="faq-box" aria-label="American Express FAQ" style="margin-top:20px;">
+      <h2>American Express PDF to .QBO FAQ</h2>
+      <div class="faq-grid">
+        <div><strong style="color:var(--ink);">Why do Amex charges import backwards into QuickBooks?</strong><br>American Express exports charges as positive numbers, whereas QuickBooks Web Connect expects expenses as negative numbers. Leaving Sign Direction set to &#x27;Invert signs (CC stmt)&#x27; fixes this automatically.</div>
+        <div><strong style="color:var(--ink);">Does this work for Amex Business Gold, Platinum, and Blue Business Plus PDFs?</strong><br>Yes, any digital text-layer PDF or CSV downloaded from americanexpress.com works locally in your browser.</div>
+        <div><strong style="color:var(--ink);">Can I convert 12 months of Amex PDFs at once?</strong><br>Yes. Use the free browser tool to test 15 rows, or unlock the one-time $39 Solo Offline App (or $49 Done-For-You 24h cleanup) for unlimited multi-month batches.</div>
+      </div>
+    </section>
+    <section class="faq-box" aria-label="Supported US Bank Offline Converters" style="margin-top:20px;">
+      <h2>US Bank-Specific Offline PDF to .QBO Converters</h2>
+      <p style="font-size:13px; color:var(--slate); margin-bottom:12px;">Pre-configured with official Intuit Web Connect (<code>INTU.BID</code>) bank presets, credit card sign-inversion defaults, and bank-specific reconciliation guides:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="./bank-csv-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:600;">All US Banks (.QBO)</a>
+        <a href="./chase-bank-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Chase PDF → .QBO</a>
+        <a href="./bank-of-america-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Bank of America PDF → .QBO</a>
+        <a href="./wells-fargo-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Wells Fargo PDF → .QBO</a>
+        <a href="./amex-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--spruce); background:var(--spruce); color:#fff; text-decoration:none; font-size:12.5px; font-weight:600;">Amex PDF → .QBO</a>
+        <a href="./capital-one-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Capital One PDF → .QBO</a>
+        <a href="./citi-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Citi PDF → .QBO</a>
+        <a href="./us-bank-pdf-to-qbo.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">U.S. Bank PDF → .QBO</a>
+        <a href="./convert-bank-pdf-to-qbo-without-uploading.html" style="padding:7px 12px; border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); text-decoration:none; font-size:12.5px;">Offline Privacy Guide</a>
+      </div>
+    </section>
+
+
+    <footer>
+      <span>Bookkeeping utility only; not tax, legal, or accounting advice. Verify imports against official bank statements. Not affiliated with Intuit Inc.</span>
+      <span>MetricSheet Studio &copy; 2026 &middot; <a href="mailto:wealth.person.lab@gmail.com">wealth.person.lab@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const FREE_ROW_CAP = 15;
+    const fmtUSD = (v) => (v < 0 ? "-" : "") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const SAMPLE_CSV = [
+      "Posting Date,Description,Amount",
+      "01/03/2026,ZELLE FROM TENANT UNIT 1A RENT,2450.00",
+      "01/05/2026,ROCKET MORTGAGE ESCROW & INTEREST,-1180.50",
+      "01/12/2026,THE HOME DEPOT #0412 SUPPLIES,-84.20",
+      "01/18/2026,PG&E ELECTRICITY UTILITY,-142.30",
+      "02/10/2026,STEADILY LANDLORD INSURANCE,-165.00",
+      "02/19/2026,JOE'S PLUMBING REPAIR LEAK,-320.00",
+      "03/14/2026,ZILLOW RENTAL MANAGER LISTING,-39.95",
+      "03/22/2026,AT&T WIRELESS BUSINESS,-58.00",
+      "04/03/2026,STRIPE CLIENT INVOICE #1042,3200.00",
+      "04/14/2026,ADOBE CREATIVE CLOUD,-59.99"
+    ].join("\n");
+
+    let rawParsedRows = []; // [{ymd, desc, cents}]
+    let parsedTxs = [];
+
+    function showBanner(msg, type) {
+      const el = document.getElementById("status_banner");
+      if (!msg) { el.style.display = "none"; return; }
+      el.textContent = msg;
+      el.className = "status-banner" + (type ? " " + type : "");
+      el.style.display = "block";
+    }
+
+    function splitCsv(line) {
+      const out = []; let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') inQ = !inQ;
+        else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseAmountCents(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return null;
+      let neg = false;
+      if (s.startsWith("(") && s.endsWith(")")) { neg = true; s = s.slice(1, -1).trim(); }
+      if (s.endsWith("-")) { neg = true; s = s.slice(0, -1).trim(); }
+      if (/DR$/i.test(s)) { neg = true; s = s.slice(0, -2).trim(); }
+      else if (/CR$/i.test(s)) { s = s.slice(0, -2).trim(); }
+      const cleaned = s.replace(/[$,\s]/g, "");
+      if (!/^-?\d+(\.\d{1,2})?$/.test(cleaned)) return null;
+      let val = parseFloat(cleaned);
+      if (isNaN(val)) return null;
+      if (neg && val > 0) val = -val;
+      return Math.round(val * 100);
+    }
+
+    function parseDateToYMD(s, defaultYear, startYear, endYear) {
+      const t = String(s || "").trim();
+      let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) return `${m[1]}${m[2].padStart(2, "0")}${m[3].padStart(2, "0")}`;
+      m = t.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$/);
+      if (m) {
+        const yr = m[3].length === 2 ? "20" + m[3] : m[3];
+        return `${yr}${m[1].padStart(2, "0")}${m[2].padStart(2, "0")}`;
+      }
+      m = t.match(/^(\d{1,2})[/-](\d{1,2})$/);
+      if (m) {
+        const mo = parseInt(m[1], 10);
+        let yr = defaultYear || new Date().getFullYear();
+        if (startYear && endYear && startYear !== endYear) {
+          yr = mo === 12 ? startYear : endYear;
+        }
+        return `${yr}${m[1].padStart(2, "0")}${m[2].padStart(2, "0")}`;
+      }
+      return null;
+    }
+
+    function sanitizeQbo(str, maxLen) {
+      const esc = String(str || "").replace(/[\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim()
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      if (esc.length <= maxLen) return esc;
+      let cut = esc.slice(0, maxLen);
+      const amp = cut.lastIndexOf("&");
+      if (amp !== -1 && !cut.slice(amp).includes(";")) cut = cut.slice(0, amp);
+      return cut.trim();
+    }
+
+    function hashFitid(ymd, cents, desc, seq) {
+      const str = `${ymd}|${cents}|${desc.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${seq}`;
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      const hex = ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0")).toUpperCase();
+      return ymd + hex;
+    }
+
+    function parseCsvText(text) {
+      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      let openBal = null, closeBal = null, hdrIdx = 0;
+      const openRe = /(?:beginning|opening|previous)\s+balance[:\s]*(\(?-?\$?[\d,]+\.\d{2}-?\)?)/i;
+      const closeRe = /(?:ending|closing|new)\s+balance[:\s]*(\(?-?\$?[\d,]+\.\d{2}-?\)?)/i;
+      for (let i = 0; i < Math.min(12, lines.length); i++) {
+        const m1 = lines[i].match(openRe); if (m1 && openBal === null) openBal = parseAmountCents(m1[1]);
+        const m2 = lines[i].match(closeRe); if (m2 && closeBal === null) closeBal = parseAmountCents(m2[1]);
+        if (/date/i.test(lines[i]) && /desc|memo|payee|merchant|name/i.test(lines[i])) { hdrIdx = i; break; }
+      }
+      if (openBal !== null) document.getElementById("q_beg").value = (openBal / 100).toFixed(2);
+      if (closeBal !== null) document.getElementById("q_end").value = (closeBal / 100).toFixed(2);
+
+      const hdr = splitCsv(lines[hdrIdx] || "").map((h) => h.toLowerCase());
+      const dIdx = Math.max(0, hdr.findIndex((h) => h.includes("date")));
+      const descIdx = Math.max(1, hdr.findIndex((h) => /desc|memo|payee|merchant|name/.test(h)));
+      const amtIdx = hdr.findIndex((h) => /amount|total|net/.test(h));
+      const rows = [];
+      for (let i = hdrIdx + 1; i < lines.length; i++) {
+        const cols = splitCsv(lines[i]);
+        if (cols.length <= Math.max(dIdx, descIdx)) continue;
+        const ymd = parseDateToYMD(cols[dIdx]);
+        const desc = cols[descIdx] || "";
+        const cents = parseAmountCents(amtIdx >= 0 ? cols[amtIdx] : cols[cols.length - 1]);
+        if (!ymd || !desc || cents === null || cents === 0) continue;
+        rows.push({ ymd, desc, cents });
+      }
+      rawParsedRows = rows;
+      renderFromRaw();
+    }
+
+    async function parsePdfFile(file) {
+      if (!window.pdfjsLib) {
+        showBanner("PDF.js failed to load. Please refresh with internet once before going offline.", "err");
+        return;
+      }
+      showBanner("Parsing digital PDF locally in browser...", "ok");
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const allLines = [];
+      let totalChars = 0;
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const buckets = new Map();
+        for (const item of content.items) {
+          const str = String(item.str || "").trim();
+          if (!str) continue;
+          totalChars += str.length;
+          const yKey = Math.round(item.transform[5] / 3) * 3;
+          const x = item.transform[4];
+          if (!buckets.has(yKey)) buckets.set(yKey, []);
+          buckets.get(yKey).push({ x, str });
+        }
+        const sortedYs = Array.from(buckets.keys()).sort((a, b) => b - a);
+        for (const y of sortedYs) {
+          const line = buckets.get(y).sort((a, b) => a.x - b.x).map((it) => it.str).join(" ");
+          allLines.push(line);
+        }
+      }
+
+      if (totalChars < 40) {
+        rawParsedRows = [];
+        renderFromRaw();
+        showBanner("Scanned / image-only PDF detected (no text layer). AutoBook only parses digital bank PDFs to guarantee exact $0.00 balance tie-outs without blind OCR errors.", "err");
+        return;
+      }
+
+      const openRe = /(?:beginning|opening|previous)\s+balance[:\s]*(\(?-?\$?[\d,]+\.\d{2}-?\)?)/i;
+      const closeRe = /(?:ending|closing|new)\s+balance[:\s]*(\(?-?\$?[\d,]+\.\d{2}-?\)?)/i;
+      const perRe = /(?:statement\s+period|period|dates?)[:\s]*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})\s*(?:to|through|-|–)\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i;
+      const txRe = /^\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?)\s+(.+?)\s+(\(?-?\$?[\d,]+\.\d{2}-?(?:\s*(?:CR|DR))?\)?)(?:\s+\(?-?\$?[\d,]+\.\d{2}-?\)?)?\s*$/;
+      const skipRe = /beginning balance|opening balance|ending balance|closing balance|previous balance|new balance|total credits|total debits|^page\s+\d+/i;
+
+      let openBal = null, closeBal = null, startYr = null, endYr = null;
+      for (const l of allLines) {
+        if (openBal === null) { const m = l.match(openRe); if (m) openBal = parseAmountCents(m[1]); }
+        if (closeBal === null) { const m = l.match(closeRe); if (m) closeBal = parseAmountCents(m[1]); }
+        if (startYr === null) {
+          const m = l.match(perRe);
+          if (m) {
+            const d1 = parseDateToYMD(m[1]), d2 = parseDateToYMD(m[2]);
+            if (d1) startYr = parseInt(d1.slice(0, 4), 10);
+            if (d2) endYr = parseInt(d2.slice(0, 4), 10);
+          }
+        }
+      }
+
+      if (openBal !== null) document.getElementById("q_beg").value = (openBal / 100).toFixed(2);
+      if (closeBal !== null) document.getElementById("q_end").value = (closeBal / 100).toFixed(2);
+
+      const defYr = endYr || startYr || new Date().getFullYear();
+      const rows = [];
+      for (const l of allLines) {
+        if (skipRe.test(l)) continue;
+        const m = l.match(txRe);
+        if (!m) continue;
+        const ymd = parseDateToYMD(m[1], defYr, startYr, endYr);
+        const desc = m[2].replace(/\s+/g, " ").trim();
+        const cents = parseAmountCents(m[3]);
+        if (!ymd || !desc || cents === null || cents === 0) continue;
+        rows.push({ ymd, desc, cents });
+      }
+
+      rawParsedRows = rows;
+      renderFromRaw();
+      if (rows.length === 0) {
+        showBanner(`Loaded ${pdf.numPages} page(s) from ${file.name}, but no standard transaction rows matched. Check if your bank uses a custom layout or email a redacted sample to wealth.person.lab@gmail.com.`, "");
+      } else {
+        showBanner(`Parsed ${rows.length} transaction(s) from ${pdf.numPages} page(s) of ${file.name} 100% locally in your browser.`, "ok");
+      }
+    }
+
+    function renderFromRaw() {
+      const invert = document.getElementById("q_invert").value === "yes";
+      const daySeq = {};
+      let netCents = 0;
+      parsedTxs = rawParsedRows.map((r) => {
+        const cents = invert ? -r.cents : r.cents;
+        netCents += cents;
+        const key = `${r.ymd}|${cents}|${r.desc.toLowerCase()}`;
+        daySeq[key] = (daySeq[key] || 0) + 1;
+        return {
+          ymd: r.ymd,
+          dtDisp: `${r.ymd.slice(0,4)}-${r.ymd.slice(4,6)}-${r.ymd.slice(6,8)}`,
+          desc: r.desc,
+          name: sanitizeQbo(r.desc, 32),
+          memo: sanitizeQbo(r.desc, 255),
+          cents,
+          amt: cents / 100,
+          trntype: cents >= 0 ? "CREDIT" : "DEBIT",
+          fitid: hashFitid(r.ymd, cents, r.desc, daySeq[key])
+        };
+      });
+
+      document.getElementById("out_cnt").textContent = String(parsedTxs.length);
+      document.getElementById("out_net").textContent = fmtUSD(netCents / 100);
+
+      const beg = parseFloat(document.getElementById("q_beg").value);
+      const end = parseFloat(document.getElementById("q_end").value);
+      const recEl = document.getElementById("out_rec");
+      if (!isNaN(beg) && !isNaN(end)) {
+        const diff = (Math.round(beg * 100) + netCents - Math.round(end * 100)) / 100;
+        if (Math.abs(diff) < 0.005) {
+          recEl.textContent = "RECONCILED";
+          recEl.className = "kpi-value num pos";
+        } else {
+          recEl.textContent = "DIFF " + fmtUSD(diff);
+          recEl.className = "kpi-value num neg";
+        }
+      } else {
+        recEl.textContent = "N/A";
+        recEl.className = "kpi-value num";
+      }
+
+      document.getElementById("q_tbody").innerHTML = parsedTxs.slice(0, FREE_ROW_CAP).map((t) => {
+        const cls = t.amt >= 0 ? "pos" : "";
+        return `<tr><td>${t.dtDisp}</td><td style="font-family:monospace;font-size:11px;">${t.fitid}</td><td>${t.trntype}</td><td>${t.name}</td><td class="r ${cls}">${fmtUSD(t.amt)}</td></tr>`;
+      }).join("");
+    }
+
+    function downloadQbo() {
+      if (!parsedTxs.length) return;
+      const exportRows = parsedTxs.slice(0, FREE_ROW_CAP);
+      const [bid, org] = document.getElementById("q_bank").value.split("|");
+      const acctType = document.getElementById("q_type").value;
+      const acctId = (document.getElementById("q_acct").value || "0000").replace(/[^A-Za-z0-9]/g, "").slice(0, 22) || "0000";
+      const endVal = parseFloat(document.getElementById("q_end").value);
+      const ledgerBal = isNaN(endVal) ? (exportRows.reduce((s, t) => s + t.cents, 0) / 100) : endVal;
+      const ymds = exportRows.map((t) => t.ymd).sort();
+      const dtStart = ymds[0] + "000000";
+      const dtEnd = ymds[ymds.length - 1] + "235959";
+      const now = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+
+      const trnXml = exportRows.map((t) => [
+        "<STMTTRN>",
+        `<TRNTYPE>${t.trntype}`,
+        `<DTPOSTED>${t.ymd}120000`,
+        `<TRNAMT>${t.amt.toFixed(2)}`,
+        `<FITID>${t.fitid}`,
+        `<NAME>${t.name}`,
+        `<MEMO>${t.memo}`,
+        "</STMTTRN>"
+      ].join("\n")).join("\n");
+
+      const body = acctType === "CREDITCARD"
+        ? `<CREDITCARDMSGSRSV1>\n<CCSTMTTRNRS>\n<TRNUID>1001\n<STATUS>\n<CODE>0\n<SEVERITY>INFO\n</STATUS>\n<CCSTMTRS>\n<CURDEF>USD\n<CCACCTFROM>\n<ACCTID>${acctId}\n</CCACCTFROM>\n<BANKTRANLIST>\n<DTSTART>${dtStart}\n<DTEND>${dtEnd}\n${trnXml}\n</BANKTRANLIST>\n<LEDGERBAL>\n<BALAMT>${ledgerBal.toFixed(2)}\n<DTASOF>${dtEnd}\n</LEDGERBAL>\n</CCSTMTRS>\n</CCSTMTTRNRS>\n</CREDITCARDMSGSRSV1>`
+        : `<BANKMSGSRSV1>\n<STMTTRNRS>\n<TRNUID>1001\n<STATUS>\n<CODE>0\n<SEVERITY>INFO\n</STATUS>\n<STMTRS>\n<CURDEF>USD\n<BANKACCTFROM>\n<BANKID>021000021\n<ACCTID>${acctId}\n<ACCTTYPE>${acctType}\n</BANKACCTFROM>\n<BANKTRANLIST>\n<DTSTART>${dtStart}\n<DTEND>${dtEnd}\n${trnXml}\n</BANKTRANLIST>\n<LEDGERBAL>\n<BALAMT>${ledgerBal.toFixed(2)}\n<DTASOF>${dtEnd}\n</LEDGERBAL>\n</STMTRS>\n</STMTTRNRS>\n</BANKMSGSRSV1>`;
+
+      const qbo = [
+        "OFXHEADER:100", "DATA:OFXSGML", "VERSION:102", "SECURITY:NONE",
+        "ENCODING:USASCII", "CHARSET:1252", "COMPRESSION:NONE", "OLDFILEUID:NONE", "NEWFILEUID:NONE", "",
+        "<OFX>", "<SIGNONMSGSRSV1>", "<SONRS>", "<STATUS>", "<CODE>0", "<SEVERITY>INFO", "</STATUS>",
+        `<DTSERVER>${now}`, "<LANGUAGE>ENG", "<FI>", `<ORG>${sanitizeQbo(org, 32)}`, `<FID>${bid}`, "</FI>",
+        `<INTU.BID>${bid}`, "</SONRS>", "</SIGNONMSGSRSV1>", body, "</OFX>", ""
+      ].join("\n");
+
+      const blob = new Blob([qbo], { type: "application/vnd.intu.qbo" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MetricSheet_Preview_${acctType.toLowerCase()}_${acctId}.qbo`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("q_invert").addEventListener("change", renderFromRaw);
+    document.getElementById("q_beg").addEventListener("input", renderFromRaw);
+    document.getElementById("q_end").addEventListener("input", renderFromRaw);
+    document.getElementById("q_download_btn").addEventListener("click", downloadQbo);
+    const SAMPLE_PDF_B64 = "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9Db3VyaWVyIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0NvbnRlbnRzIDkgMCBSIC9NZWRpYUJveCBbIDAgMCA2MTIgNzkyIF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA1IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA3MjkKPj4Kc3RyZWFtCkdhc2JYRGY7KyEmQjxXJTtrMj5lQ1QhIUJrImVQKjNILl4qMy5QaG9XYC5lQy5CPjNVQUVyQ1FULThsYEJwLmpLK0RjJF41TDVscEpfNWw9Y2MkNiFBRG0wUSFiR2JnITsuPEJOIShzUmJyPmV0UnJSJWddNWNRJW4tQkdNIWJNVmZkPWM6Zzs2RT8+PiFrLV9CSV0wIkJZdDspMEpOUlxyM1pOTiI2THR1WThyMjJkLiYlWGgrLW9ZPmgxJD4yNlZtOzstJmJuRHAuZ3MqPiFPNERhbWgvZVtrYSMyZFtYRXFsKzhVVWAndU9iSGJCPVk6dUZGUls4cmwlXiU1RScxKlsqXl1wKVgjSUE7NFcrU29oJVllO1I0MTsyQzJXRWBCaWJlTSc+LTpObk81UikzSFdfQE1qTUoua0xIKzZpSXRHTCs8OixGUEU8RXFNUFIuIjVTVW5WMT5QbiJbZlk5REVWQUInRnFPVidbNS02Qi8qUGNSby5aTDw9QCRXOHVrJG5QRE9cLV5oIzlrbiQ7IiQzM1lITVczTDtgVyhvP0QhLGY/J1xlVjNoUyssYjYqc1ImKCE+TS5iUkJrPzAsOGwzJFcvLTFpMSMoPydGJ0JcNE43RVIxZG9AVXReWktSJjEpI1srcCc2blE+ZU5kSSdYM3VPIWEkdU0qSDY5XXRdOE0hZFQ+RjBIN0dTOHQ0N2M8JEFTN0BYVSNNV0dUL11CQF0xNz9IWG90RkBsRU01V0FULHVQQTEzL3VGTEg/TzVbXT4oR1tgRVMhRT0iRm1mWklFUWQmJzldQWRrNihJaCIzY2FUdSZRMmElOCg2Sjc3S0EjKTFeTmVVIXRpQkw8OjN1KTEqJTQqY19hUyhfTyQ2amFkS3JyNj0scClyOkU7UFRhaCZGKVtCbExRQ2smRUdmcSVbb3AqYm5OP2EyXHAyMWckNiUrI0xkUD9ZTzcyOiZ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMzMSAwMDAwMCBuIAowMDAwMDAwNDM2IDAwMDAwIG4gCjAwMDAwMDA2MjkgMDAwMDAgbiAKMDAwMDAwMDY5NyAwMDAwMCBuIAowMDAwMDAwOTU4IDAwMDAwIG4gCjAwMDAwMDEwMTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8OGEwNTM3NGRkYmNiMTg1YTkxYzExMWQzOTFmNjcyMmE+PDhhMDUzNzRkZGJjYjE4NWE5MWMxMTFkMzkxZjY3MjJhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMTgzNgolJUVPRgo=";
+    document.getElementById("q_sample_pdf_btn").addEventListener("click", async () => {
+      const bin = atob(SAMPLE_PDF_B64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      const file = new File([arr], "sample_chase_statement_jan2026.pdf", { type: "application/pdf" });
+      await parsePdfFile(file);
+    });
+    document.getElementById("q_sample_btn").addEventListener("click", () => {
+      showBanner("", "");
+      document.getElementById("q_beg").value = "10000.00";
+      document.getElementById("q_end").value = "13600.06";
+      parseCsvText(SAMPLE_CSV);
+    });
+    document.getElementById("q_file").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.name.toLowerCase().endsWith(".pdf")) {
+        parsePdfFile(f);
+      } else {
+        const r = new FileReader();
+        r.onload = (ev) => {
+          showBanner(`Loaded ${f.name} locally in your browser.`, "ok");
+          parseCsvText(String(ev.target.result || ""));
+        };
+        r.readAsText(f);
+      }
+    });
+    parseCsvText(SAMPLE_CSV);
+  </script>
+</body>
+</html>

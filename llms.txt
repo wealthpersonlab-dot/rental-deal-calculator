@@ -1,29 +1,30 @@
 # MetricSheet Studio
 
-> 100% offline, zero-subscription Excel & desktop tax tools for US rental property investors (1–5 doors), Airbnb hosts, freelancers, and single-member LLCs.
+> 100% offline, zero-subscription QuickBooks (.QBO) bank PDF converters, Excel tax workbooks, and 24h Done-For-You cleanup services for US independent bookkeepers, solo CPAs, freelancers, and 1-5 door landlords.
 
-## Free Browser Micro-Tools (100% Client-Side, Zero Login)
-- **Rental, Schedule E & Airbnb Workbench**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/
-  - 2D Interest Rate vs. Rent stress test, IRS Schedule E 27.5-year depreciation & tax shield calculator, and Airbnb vs. Long-Term Rental furnishing payback model.
+## Flagship Offline Product: MetricSheet AutoBook Pro ($39 Solo / $79 Firm One-Time)
+- **Gumroad**: https://wealthlab765.gumroad.com/l/autobook-pro-qbo-bookkeeper
+- **What It Does**: Converts digital US bank & credit card PDF statements and CSVs (Chase, Bank of America, Wells Fargo, Amex, Capital One, Citi, U.S. Bank) into import-ready QuickBooks Web Connect (`.QBO` / OFX 1.02) and 4-tab CPA Reconciliation Excel with exact-cent (`$0.00`) balance tie-out and multi-month continuity checks.
+- **Privacy**: 100% offline local execution (works in Airplane Mode). Zero Plaid logins, zero cloud OCR uploads, zero monthly subscriptions.
+
+## 24h Done-For-You Cleanup Services (Flat One-Time via Gumroad)
+- **24h Bank PDF to .QBO / Excel Cleanup (12 Months) — $49**: https://wealthlab765.gumroad.com/l/dfy-bank-pdf-to-qbo
+- **24h Lead List, Web Research & Excel Data Cleanup — $39**: https://wealthlab765.gumroad.com/l/dfy-lead-list-excel-cleanup
+
+## Free Browser Micro-Tools (100% Client-Side Mozilla PDF.js, Zero Login)
+- **Universal Offline Bank PDF & CSV to .QBO Converter**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-qbo.html
+- **Chase Bank PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/chase-bank-pdf-to-qbo.html
+- **Bank of America PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-of-america-pdf-to-qbo.html
+- **Wells Fargo PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/wells-fargo-pdf-to-qbo.html
+- **American Express PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/amex-pdf-to-qbo.html
+- **Capital One PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/capital-one-pdf-to-qbo.html
+- **Citibank / Citi PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/citi-pdf-to-qbo.html
+- **U.S. Bank PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/us-bank-pdf-to-qbo.html
+- **Offline / Zero-Upload PDF to .QBO Offline**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/convert-bank-pdf-to-qbo-without-uploading.html
 - **Free Bank CSV to IRS Schedule E & C Preview**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-schedule-e.html
-  - Local client-side Chase/BofA/Wells Fargo/Amex CSV categorization into IRS Schedule E & C lines with Bank Statement Reconciliation tie-out check.
-- **Free Offline Bank CSV to .QBO (QuickBooks Web Connect) Converter**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/bank-csv-to-qbo.html
-  - Local browser converter generating valid OFX 1.02 `.QBO` files with deterministic `FITID` deduplication and balance tie-out check.
+- **Rental, Schedule E & Airbnb Workbench**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/
 - **2026 US Freelance 1099 & Quarterly Tax Estimator**: https://wealthpersonlab-dot.github.io/rental-deal-calculator/freelance-1099-tax-estimator.html
-  - Estimates 15.3% Self-Employment tax, half-SE deduction, 20% QBI deduction, federal/state tax, and quarterly Form 1040-ES payments.
 
-## Open-Source n8n Finance Workflows (MIT License)
-- **GitHub Repository**: https://github.com/wealthpersonlab-dot/n8n-finance-workflows
-- **Included Templates**: Gmail Invoice Email to Google Sheets Expense Tracker (deduplicated), Google Drive Bank CSV to IRS Tax Classifier, and Overdue Invoice Watchdog (100% built-in `n8n-nodes-base` nodes).
-
-## Flagship Product: MetricSheet AutoBook 2026 v1.1 ($49 One-Time)
-- **URL**: https://wealthlab765.gumroad.com/l/autobook-offline-bank-to-tax-2026
-- **What It Does**: Converts Chase, Bank of America, Wells Fargo, Capital One, and Amex CSV or digital PDF bank statements into a formula-verified 3-tab IRS Schedule E (Lines 3, 5–19) or Schedule C (Lines 1, 8–27a) Excel workbook (`IRS_Tax_Summary`, `Transactions`, `IRS_Categories`) with built-in Bank Statement Reconciliation Check.
-- **Platform**: Standalone Windows `.exe` + Mac/Linux Python source included.
-- **Privacy**: 100% offline. No Plaid tokens, no bank logins, no monthly subscriptions.
-
-## Full Excel & Bundle Catalog (Gumroad)
-- US Rental Property Deal Analyzer (2026) — $0+ (PWYW): https://wealthlab765.gumroad.com/l/nqrido
-- US Landlord Tax & Expense Tracker (IRS Schedule E) — $24: https://wealthlab765.gumroad.com/l/jqcliw
-- Airbnb & STR 12-Month Profit Analyzer — $29: https://wealthlab765.gumroad.com/l/iebtbr
-- Complete 2026 US Real Estate 3-in-1 Suite — $49: https://wealthlab765.gumroad.com/l/nwadrh
+## Open-Source GitHub Repositories (MIT License)
+- **QBO Statement Audit CLI**: https://github.com/wealthpersonlab-dot/qbo-statement-audit
+- **n8n Finance Workflows**: https://github.com/wealthpersonlab-dot/n8n-finance-workflows
