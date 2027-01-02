@@ -64,7 +64,7 @@
           "name": "What if I have 12 months of Capital One PDFs to clean up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can test 15 rows free right here, buy the one-time $39 Solo Offline App for unlimited batches, or use our $49 24h Done-For-You conversion service."
+            "text": "You can convert a full single statement free right here (.QBO + Clean CSV), buy the one-time $39 Solo Offline App for unlimited 12-month batches, or use our $49 24h Done-For-You conversion service."
           }
         }
       ]
@@ -298,11 +298,12 @@
 
     <main class="workbench">
       <div class="inputs-pane">
-        <h2 class="pane-title">1. Load Bank PDF or CSV Statement</h2>
+        <h2 class="pane-title">1. Drop Bank PDF or CSV Statement</h2>
         <div class="field-stack">
-          <div class="field">
-            <label for="q_file">Select digital bank PDF (.pdf) or CSV (.csv)</label>
-            <input id="q_file" type="file" accept=".pdf,.csv" />
+          <div id="q_dropzone" class="field" style="border:2px dashed var(--spruce); background:var(--stone); padding:16px 14px; text-align:center; cursor:pointer; transition:background 0.15s;">
+            <label for="q_file" style="cursor:pointer; display:block; font-weight:700; color:var(--ink); margin-bottom:6px;">Drag &amp; drop digital bank PDF or CSV here</label>
+            <span style="display:block; font-size:12px; color:var(--slate); margin-bottom:10px;">or click to select a file &middot; 100% local in browser RAM</span>
+            <input id="q_file" type="file" accept=".pdf,.csv" style="max-width:100%;" />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="q_sample_pdf_btn" class="btn btn-secondary" style="border-color:var(--spruce); color:var(--spruce);">Load sample bank PDF (1-click)</button>
@@ -341,35 +342,38 @@
               </select>
             </div>
           </div>
-          <h2 class="pane-title" style="margin-top:6px;">2. Exact-Cent Tie-Out Check</h2>
+          <h2 class="pane-title" style="margin-top:6px;">2. Exact-Cent Tie-Out Check (Optional)</h2>
           <div class="field-pair">
             <div class="field">
               <label for="q_beg">Beginning Balance ($)</label>
-              <input id="q_beg" type="number" value="10000.00" step="0.01" class="num" />
+              <input id="q_beg" type="number" value="10000.00" placeholder="Auto or optional" step="0.01" class="num" />
             </div>
             <div class="field">
               <label for="q_end">Ending Balance ($)</label>
-              <input id="q_end" type="number" value="13600.06" step="0.01" class="num" />
+              <input id="q_end" type="number" value="13600.06" placeholder="Auto or optional" step="0.01" class="num" />
             </div>
           </div>
-          <button type="button" id="q_download_btn" class="btn" style="width:100%; margin-top:4px;">Download .QBO File (Free &mdash; First 15 Rows)</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+            <button type="button" id="q_download_btn" class="btn" style="width:100%;">Download .QBO (Full)</button>
+            <button type="button" id="q_csv_btn" class="btn btn-secondary" style="width:100%; border-color:var(--spruce); color:var(--spruce);">Download Clean CSV</button>
+          </div>
         </div>
       </div>
 
       <div class="outputs-pane">
-        <h2 class="pane-title">Pre-Import Reconciliation &amp; FITID Preview</h2>
+        <h2 class="pane-title">Pre-Import Reconciliation &amp; Manual Review</h2>
         <div class="kpi-strip">
           <div class="kpi-cell"><div class="kpi-label">Rows Parsed</div><div id="out_cnt" class="kpi-value num">0</div></div>
           <div class="kpi-cell"><div class="kpi-label">Net Activity</div><div id="out_net" class="kpi-value num">$0.00</div></div>
-          <div class="kpi-cell"><div class="kpi-label">Free Preview Cap</div><div class="kpi-value num">15 rows</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Free Export</div><div class="kpi-value num">Full 1-File</div></div>
           <div class="kpi-cell"><div class="kpi-label">Tie-Out Status</div><div id="out_rec" class="kpi-value num pos">RECONCILED</div></div>
         </div>
 
-        <p class="sub-heading">Transactions Queued for .QBO Export (First 15 Shown)</p>
-        <div style="overflow-x:auto;">
+        <p class="sub-heading">Transactions Queued for .QBO &amp; CSV Export (Click &times; to drop any stray row)</p>
+        <div style="overflow:auto; max-height:360px; border:1px solid var(--rule);">
           <table class="ledger">
             <thead>
-              <tr><th>Date</th><th>FITID (Dedupe Key)</th><th>Type</th><th>QBO Payee (32c)</th><th class="r">Amount</th></tr>
+              <tr><th>Date</th><th>FITID (Dedupe Key)</th><th>Type</th><th>QBO Payee (32c)</th><th class="r">Amount</th><th class="r" style="width:34px;"></th></tr>
             </thead>
             <tbody id="q_tbody" class="num"></tbody>
           </table>
@@ -410,7 +414,7 @@
       <div class="faq-grid">
         <div><strong style="color:var(--ink);">Why did my Capital One QBO feed stop syncing in QuickBooks?</strong><br>Capital One periodically rotates security tokens, breaking live bank feeds. Exporting monthly digital PDFs and converting them to .QBO offline lets you close the month on time.</div>
         <div><strong style="color:var(--ink);">Does this upload my Capital One Spark card statement to a server?</strong><br>No. All PDF parsing runs locally in your browser memory via Mozilla PDF.js and works even with Wi-Fi turned off.</div>
-        <div><strong style="color:var(--ink);">What if I have 12 months of Capital One PDFs to clean up?</strong><br>You can test 15 rows free right here, buy the one-time $39 Solo Offline App for unlimited batches, or use our $49 24h Done-For-You conversion service.</div>
+        <div><strong style="color:var(--ink);">What if I have 12 months of Capital One PDFs to clean up?</strong><br>You can convert a full single statement free right here (.QBO + Clean CSV), buy the one-time $39 Solo Offline App for unlimited 12-month batches, or use our $49 24h Done-For-You conversion service.</div>
       </div>
     </section>
     <section class="faq-box" aria-label="Supported US Bank Offline Converters" style="margin-top:20px;">
@@ -429,8 +433,7 @@
       </div>
     </section>
 
-
-    <footer>
+<footer>
       <span>Bookkeeping utility only; not tax, legal, or accounting advice. Verify imports against official bank statements. Not affiliated with Intuit Inc.</span>
       <span>MetricSheet Studio &copy; 2026 &middot; <a href="mailto:wealth.person.lab@gmail.com">wealth.person.lab@gmail.com</a></span>
     </footer>
@@ -696,15 +699,26 @@
         recEl.className = "kpi-value num";
       }
 
-      document.getElementById("q_tbody").innerHTML = parsedTxs.slice(0, FREE_ROW_CAP).map((t) => {
+      const PREVIEW_CAP = 250;
+      document.getElementById("q_tbody").innerHTML = parsedTxs.slice(0, PREVIEW_CAP).map((t, idx) => {
         const cls = t.amt >= 0 ? "pos" : "";
-        return `<tr><td>${t.dtDisp}</td><td style="font-family:monospace;font-size:11px;">${t.fitid}</td><td>${t.trntype}</td><td>${t.name}</td><td class="r ${cls}">${fmtUSD(t.amt)}</td></tr>`;
+        return `<tr><td>${t.dtDisp}</td><td style="font-family:monospace;font-size:11px;">${t.fitid}</td><td>${t.trntype}</td><td>${t.name}</td><td class="r ${cls}">${fmtUSD(t.amt)}</td><td class="r"><button type="button" data-del="${idx}" aria-label="Remove row" title="Remove stray row" style="border:none;background:transparent;color:#991b1b;font-weight:700;cursor:pointer;padding:0 4px;">&times;</button></td></tr>`;
       }).join("");
     }
 
+    document.getElementById("q_tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-del]");
+      if (!btn) return;
+      const idx = parseInt(btn.getAttribute("data-del"), 10);
+      if (!isNaN(idx) && idx >= 0 && idx < rawParsedRows.length) {
+        rawParsedRows.splice(idx, 1);
+        renderFromRaw();
+      }
+    });
+
     function downloadQbo() {
       if (!parsedTxs.length) return;
-      const exportRows = parsedTxs.slice(0, FREE_ROW_CAP);
+      const exportRows = parsedTxs;
       const [bid, org] = document.getElementById("q_bank").value.split("|");
       const acctType = document.getElementById("q_type").value;
       const acctId = (document.getElementById("q_acct").value || "0000").replace(/[^A-Za-z0-9]/g, "").slice(0, 22) || "0000";
@@ -741,7 +755,24 @@
       const blob = new Blob([qbo], { type: "application/vnd.intu.qbo" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `MetricSheet_Preview_${acctType.toLowerCase()}_${acctId}.qbo`;
+      a.download = `MetricSheet_${acctType.toLowerCase()}_${acctId}_full.qbo`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function downloadCsv() {
+      if (!parsedTxs.length) return;
+      const acctType = document.getElementById("q_type").value;
+      const acctId = (document.getElementById("q_acct").value || "0000").replace(/[^A-Za-z0-9]/g, "").slice(0, 22) || "0000";
+      const esc = (s) => '"' + String(s || "").replace(/"/g, '""') + '"';
+      const lines = ["Date,Description,Amount,Type,FITID"];
+      for (const t of parsedTxs) {
+        lines.push([t.dtDisp, esc(t.desc), t.amt.toFixed(2), t.trntype, t.fitid].join(","));
+      }
+      const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MetricSheet_${acctType.toLowerCase()}_${acctId}_clean.csv`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -750,6 +781,21 @@
     document.getElementById("q_beg").addEventListener("input", renderFromRaw);
     document.getElementById("q_end").addEventListener("input", renderFromRaw);
     document.getElementById("q_download_btn").addEventListener("click", downloadQbo);
+    document.getElementById("q_csv_btn").addEventListener("click", downloadCsv);
+
+    const dropzone = document.getElementById("q_dropzone");
+    if (dropzone) {
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.style.background = "#e4efe9"; });
+      dropzone.addEventListener("dragleave", () => { dropzone.style.background = "var(--stone)"; });
+      dropzone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        dropzone.style.background = "var(--stone)";
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f) return;
+        if (f.name.toLowerCase().endsWith(".pdf")) await parsePdfFile(f);
+        else { showBanner("", ""); parseCsvText(await f.text()); }
+      });
+    }
     const SAMPLE_PDF_B64 = "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9Db3VyaWVyIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0NvbnRlbnRzIDkgMCBSIC9NZWRpYUJveCBbIDAgMCA2MTIgNzkyIF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjcwMTAxMTE0MDQ0KzA4JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA1IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA3MjkKPj4Kc3RyZWFtCkdhc2JYRGY7KyEmQjxXJTtrMj5lQ1QhIUJrImVQKjNILl4qMy5QaG9XYC5lQy5CPjNVQUVyQ1FULThsYEJwLmpLK0RjJF41TDVscEpfNWw9Y2MkNiFBRG0wUSFiR2JnITsuPEJOIShzUmJyPmV0UnJSJWddNWNRJW4tQkdNIWJNVmZkPWM6Zzs2RT8+PiFrLV9CSV0wIkJZdDspMEpOUlxyM1pOTiI2THR1WThyMjJkLiYlWGgrLW9ZPmgxJD4yNlZtOzstJmJuRHAuZ3MqPiFPNERhbWgvZVtrYSMyZFtYRXFsKzhVVWAndU9iSGJCPVk6dUZGUls4cmwlXiU1RScxKlsqXl1wKVgjSUE7NFcrU29oJVllO1I0MTsyQzJXRWBCaWJlTSc+LTpObk81UikzSFdfQE1qTUoua0xIKzZpSXRHTCs8OixGUEU8RXFNUFIuIjVTVW5WMT5QbiJbZlk5REVWQUInRnFPVidbNS02Qi8qUGNSby5aTDw9QCRXOHVrJG5QRE9cLV5oIzlrbiQ7IiQzM1lITVczTDtgVyhvP0QhLGY/J1xlVjNoUyssYjYqc1ImKCE+TS5iUkJrPzAsOGwzJFcvLTFpMSMoPydGJ0JcNE43RVIxZG9AVXReWktSJjEpI1srcCc2blE+ZU5kSSdYM3VPIWEkdU0qSDY5XXRdOE0hZFQ+RjBIN0dTOHQ0N2M8JEFTN0BYVSNNV0dUL11CQF0xNz9IWG90RkBsRU01V0FULHVQQTEzL3VGTEg/TzVbXT4oR1tgRVMhRT0iRm1mWklFUWQmJzldQWRrNihJaCIzY2FUdSZRMmElOCg2Sjc3S0EjKTFeTmVVIXRpQkw8OjN1KTEqJTQqY19hUyhfTyQ2amFkS3JyNj0scClyOkU7UFRhaCZGKVtCbExRQ2smRUdmcSVbb3AqYm5OP2EyXHAyMWckNiUrI0xkUD9ZTzcyOiZ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMzMSAwMDAwMCBuIAowMDAwMDAwNDM2IDAwMDAwIG4gCjAwMDAwMDA2MjkgMDAwMDAgbiAKMDAwMDAwMDY5NyAwMDAwMCBuIAowMDAwMDAwOTU4IDAwMDAwIG4gCjAwMDAwMDEwMTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8OGEwNTM3NGRkYmNiMTg1YTkxYzExMWQzOTFmNjcyMmE+PDhhMDUzNzRkZGJjYjE4NWE5MWMxMTFkMzkxZjY3MjJhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMTgzNgolJUVPRgo=";
     document.getElementById("q_sample_pdf_btn").addEventListener("click", async () => {
       const bin = atob(SAMPLE_PDF_B64);
